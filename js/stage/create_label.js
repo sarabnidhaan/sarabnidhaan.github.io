@@ -1,12 +1,12 @@
 import * as THREE from "three";
 
 const FONT_PX = 72;
-const FONT = `600 ${FONT_PX}px Archivo, "Segoe UI", Arial, sans-serif`;
+const FONT = `600 ${FONT_PX}px -apple-system, "SF Pro Text", Inter, "Segoe UI", Arial, sans-serif`;
 
 /*
   Returns text as an object for the scene. By default it always faces the viewer and is drawn over the
   objects around it. With is_flat it lies on a surface instead, so it tilts with the block it is placed on.
-  size is the text height in scene units. The font is redrawn once Archivo has loaded.
+  size is the text height in scene units. The font is redrawn once the web font has loaded.
 */
 export function create_label(text, colour, size = 0.42, is_flat = false) {
   const canvas = document.createElement("canvas");

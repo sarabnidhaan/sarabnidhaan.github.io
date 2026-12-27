@@ -1,4 +1,5 @@
 /* Entry file: starts the opening picture and step players, then swaps in the 3d scenes where they are supported. */
+import { start_copy_buttons } from "./contact/start_copy_buttons.js";
 import { start_header_name } from "./header/start_header_name.js";
 import { start_hero } from "./hero/start_hero.js";
 import { create_scroll_player } from "./projects/create_scroll_player.js";
@@ -17,6 +18,12 @@ try {
   start_header_name(document.querySelector(".site_name"), document.querySelector(".hero h1"));
 } catch (error) {
   console.error("main: could not start the name in the menu", error);
+}
+
+try {
+  start_copy_buttons(document.querySelectorAll("[data-copy]"));
+} catch (error) {
+  console.error("main: could not start the copy buttons", error);
 }
 
 try {

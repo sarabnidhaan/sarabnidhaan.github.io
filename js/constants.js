@@ -12,6 +12,9 @@ export const RESUME_MAILER_URL =
   "https://script.google.com/macros/s/AKfycbxOEVzBzfPlZnzRLFMuztRIfNf5VjQApX0B_USoyB26R9w4r3K_ej5fUqIpFDZJSFEP/exec";
 export const RESUME_MAILER_TIMEOUT_MS = 30000;
 
+/* How long a pressed number or email says it was copied */
+export const COPY_MESSAGE_MS = 1600;
+
 /* 3d scenes */
 export const COLOURS = {
   ink: "#0d2b30",

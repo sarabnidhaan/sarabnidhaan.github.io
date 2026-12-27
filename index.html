@@ -13,7 +13,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..750&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&display=swap">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/sections.css">
   <link rel="stylesheet" href="css/scenes.css">
@@ -554,47 +554,45 @@
     </section>
   </main>
 
-  <footer id="contact" class="contact contact_with_photo band">
-    <!-- Icons for the phone numbers, each drawn once and used by both -->
-    <svg class="icon_sheet">
-      <symbol id="icon_call" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z"/></symbol>
-      <symbol id="icon_message" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3.2c-5.3 0-9.6 3.6-9.6 8.1 0 2.6 1.4 4.9 3.6 6.3 0 1.3-.6 2.4-1.6 3.2 1.9.1 3.7-.6 5-1.8.8.2 1.7.3 2.6.3 5.3 0 9.6-3.6 9.6-8S17.3 3.2 12 3.2Z"/></symbol>
-    </svg>
+  <section id="contact" class="contact contact_with_photo band">
     <div>
       <h2>Let's talk</h2>
       <p>Tell me what's slowing your business down. I'll tell you honestly what I think it needs.</p>
       <ul class="contact_list">
-        <li class="phone_row">
-          <button type="button" class="phone_number" popovertarget="call_menu_1">+1 236 338 3054</button>
-          <button type="button" class="phone_icon message_icon" popovertarget="message_menu_1" aria-label="Message +1 236 338 3054"><svg aria-hidden="true"><use href="#icon_message"/></svg></button>
-          <button type="button" class="phone_icon call_icon" popovertarget="call_menu_1" aria-label="Call +1 236 338 3054"><svg aria-hidden="true"><use href="#icon_call"/></svg></button>
+        <li class="contact_row">
+          <button type="button" class="copy_button" data-copy="+12363383054" title="Copy">+1 236 338 3054</button>
+          <button type="button" class="round_button message_icon" popovertarget="message_menu_1" aria-label="Message +1 236 338 3054"><svg aria-hidden="true"><use href="images/icons.svg#message"/></svg></button>
+          <button type="button" class="round_button call_icon" popovertarget="call_menu_1" aria-label="Call +1 236 338 3054"><svg aria-hidden="true"><use href="images/icons.svg#call"/></svg></button>
           <div id="message_menu_1" class="phone_menu message_menu" popover>
             <p>Messages</p>
-            <a class="phone_main" href="sms:+12363383054"><svg aria-hidden="true"><use href="#icon_message"/></svg><span>Message<small>+1 236 338 3054</small></span></a>
+            <a class="phone_main" href="sms:+12363383054"><svg aria-hidden="true"><use href="images/icons.svg#message"/></svg><span>Message<small>+1 236 338 3054</small></span></a>
             <a href="https://wa.me/12363383054" target="_blank" rel="noopener">WhatsApp</a>
           </div>
           <div id="call_menu_1" class="phone_menu call_menu" popover>
             <p>Phone</p>
-            <a class="phone_main" href="tel:+12363383054"><svg aria-hidden="true"><use href="#icon_call"/></svg><span>Call<small>+1 236 338 3054</small></span></a>
+            <a class="phone_main" href="tel:+12363383054"><svg aria-hidden="true"><use href="images/icons.svg#call"/></svg><span>Call<small>+1 236 338 3054</small></span></a>
             <a href="https://wa.me/12363383054" target="_blank" rel="noopener">WhatsApp</a>
           </div>
         </li>
-        <li class="phone_row">
-          <button type="button" class="phone_number" popovertarget="call_menu_2">+91 94991 10008</button>
-          <button type="button" class="phone_icon message_icon" popovertarget="message_menu_2" aria-label="Message +91 94991 10008"><svg aria-hidden="true"><use href="#icon_message"/></svg></button>
-          <button type="button" class="phone_icon call_icon" popovertarget="call_menu_2" aria-label="Call +91 94991 10008"><svg aria-hidden="true"><use href="#icon_call"/></svg></button>
+        <li class="contact_row">
+          <button type="button" class="copy_button" data-copy="+919499110008" title="Copy">+91 94991 10008</button>
+          <button type="button" class="round_button message_icon" popovertarget="message_menu_2" aria-label="Message +91 94991 10008"><svg aria-hidden="true"><use href="images/icons.svg#message"/></svg></button>
+          <button type="button" class="round_button call_icon" popovertarget="call_menu_2" aria-label="Call +91 94991 10008"><svg aria-hidden="true"><use href="images/icons.svg#call"/></svg></button>
           <div id="message_menu_2" class="phone_menu message_menu" popover>
             <p>Messages</p>
-            <a class="phone_main" href="sms:+919499110008"><svg aria-hidden="true"><use href="#icon_message"/></svg><span>Message<small>+91 94991 10008</small></span></a>
+            <a class="phone_main" href="sms:+919499110008"><svg aria-hidden="true"><use href="images/icons.svg#message"/></svg><span>Message<small>+91 94991 10008</small></span></a>
             <a href="https://wa.me/919499110008" target="_blank" rel="noopener">WhatsApp</a>
           </div>
           <div id="call_menu_2" class="phone_menu call_menu" popover>
             <p>Phone</p>
-            <a class="phone_main" href="tel:+919499110008"><svg aria-hidden="true"><use href="#icon_call"/></svg><span>Call<small>+91 94991 10008</small></span></a>
+            <a class="phone_main" href="tel:+919499110008"><svg aria-hidden="true"><use href="images/icons.svg#call"/></svg><span>Call<small>+91 94991 10008</small></span></a>
             <a href="https://wa.me/919499110008" target="_blank" rel="noopener">WhatsApp</a>
           </div>
         </li>
-        <li><a href="mailto:sarabnidhaan@gmail.com">sarabnidhaan@gmail.com</a></li>
+        <li class="contact_row">
+          <button type="button" class="copy_button" data-copy="sarabnidhaan@gmail.com" title="Copy">sarabnidhaan@gmail.com</button>
+          <a class="round_button" href="mailto:sarabnidhaan@gmail.com" aria-label="Email sarabnidhaan@gmail.com"><svg aria-hidden="true"><use href="images/icons.svg#email"/></svg></a>
+        </li>
       </ul>
       <form id="resume_form" class="resume_form">
         <label for="resume_email">Get my resume by email</label>
@@ -607,14 +605,64 @@
         <p class="resume_status" role="status"></p>
       </form>
       <p class="contact_links">
-        <a href="resume/Sarab_Nidhaan_Singh_Resume.pdf" download>Download resume</a>
-        <a href="https://www.linkedin.com/in/sarabnidhaan">LinkedIn</a>
-        <a href="https://github.com/sarabnidhaan">GitHub</a>
+        <a class="button" href="resume/Sarab_Nidhaan_Singh_Resume.pdf" download><svg aria-hidden="true"><use href="images/icons.svg#download"/></svg>Download resume</a>
+        <a class="button" href="https://www.linkedin.com/in/sarabnidhaan"><svg aria-hidden="true"><use href="images/icons.svg#linkedin"/></svg>LinkedIn</a>
+        <a class="button" href="https://github.com/sarabnidhaan"><svg aria-hidden="true"><use href="images/icons.svg#github"/></svg>GitHub</a>
       </p>
     </div>
     <figure class="contact_photo">
       <img src="images/sarab_nidhaan_singh.webp" width="1100" height="944" loading="lazy" alt="Sarab Nidhaan Singh">
     </figure>
+  </section>
+
+  <footer class="site_footer band">
+    <nav class="footer_columns" aria-label="Footer">
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="#problems">Problems I solve</a></li>
+          <li><a href="#why">Why data engineering</a></li>
+          <li><a href="#offshore">Offshore teams</a></li>
+          <li><a href="#approach">Working with me</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Skills and education</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Projects</h2>
+        <ul>
+          <li><a href="#gas">Gas pipeline dashboard</a></li>
+          <li><a href="#cost">Lower Azure costs</a></li>
+          <li><a href="#security">Private data protection</a></li>
+          <li><a href="#retail">Supermarket dashboard</a></li>
+          <li><a href="#bank">Bank migration</a></li>
+          <li><a href="#metadata">Metadata-driven pipelines</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Blog</h2>
+        <ul>
+          <li><a href="blog/index.html">All articles</a></li>
+          <li><a href="blog/why_ai_needs_data_engineering.html">Why AI needs data engineering</a></li>
+          <li><a href="blog/from_manual_reports_to_forecasts.html">From manual reports to forecasts</a></li>
+          <li><a href="blog/lower_azure_data_costs.html">Lower Azure data costs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Connect</h2>
+        <ul>
+          <li><a href="#contact">Call or message</a></li>
+          <li><a href="mailto:sarabnidhaan@gmail.com">Email</a></li>
+          <li><a href="https://www.linkedin.com/in/sarabnidhaan">LinkedIn</a></li>
+          <li><a href="https://github.com/sarabnidhaan">GitHub</a></li>
+          <li><a href="resume/Sarab_Nidhaan_Singh_Resume.pdf" download>Download resume</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="footer_end">
+      <p>Copyright © 2027 Sarab Nidhaan Singh. All rights reserved.</p>
+      <a href="#main">Back to top</a>
+    </div>
   </footer>
 </body>
 </html>

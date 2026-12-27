@@ -20,7 +20,7 @@
 .article li::marker { color: var(--gold); }
 .article figure { margin: 34px 0 0; }
 .article figure ol { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; list-style: none; }
-.article figure li { display: grid; place-items: center; min-height: 76px; margin: 0; padding: 10px; border: 1px solid rgb(255 255 255 / 0.28); border-radius: 12px; background: rgb(var(--tint) / 0.2); color: var(--text); font-size: 16px; font-weight: 650; line-height: 1.25; text-align: center; }
+.article figure li { display: grid; place-items: center; min-height: 76px; margin: 0; padding: 10px; border: 1px solid rgb(255 255 255 / 0.28); border-radius: 12px; background: rgb(var(--tint) / 0.2); color: var(--text); font-size: 16px; font-weight: 600; line-height: 1.25; text-align: center; }
 .article figure li:nth-child(1) { --tint: 217 125 75; }
 .article figure li:nth-child(2) { --tint: 211 221 225; }
 .article figure li:nth-child(3) { --tint: 245 182 44; }

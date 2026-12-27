@@ -4,7 +4,7 @@
 */
 .scene { display: block; width: 100%; max-height: 78vh; padding: 20px; }
 .scene text { fill: currentColor; font-size: 14px; }
-.scene .strong { font-weight: 700; font-size: 16px; }
+.scene .strong { font-weight: 600; font-size: 16px; }
 .scene .middle { text-anchor: middle; }
 .scene .on_light { fill: var(--ink); }
 .scene .on_dark { fill: #fff; }
@@ -58,7 +58,7 @@
 /* Workflows move from a tangle to migration order in the last step. */
 .workflow { transform: translate(var(--from_x), var(--from_y)); transition: transform 0.9s; }
 .workflow circle { fill: #fff; stroke: var(--ink); stroke-width: 2.5; transition: fill 0.4s; }
-.workflow text { fill: var(--ink); font-weight: 700; font-size: 16px; }
+.workflow text { fill: var(--ink); font-weight: 600; font-size: 16px; }
 .scene[data-step="3"] .workflow { transform: translate(var(--to_x), var(--to_y)); }
 .scene[data-step="3"] .workflow circle { fill: var(--petrol); }
 .scene[data-step="3"] .workflow text { fill: #fff; }

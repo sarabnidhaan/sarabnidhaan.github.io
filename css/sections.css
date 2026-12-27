@@ -5,7 +5,7 @@
 .site_header nav { display: flex; gap: 24px; }
 .site_header a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .site_header nav a:hover { text-decoration: underline; }
-.site_name { font-weight: 700; white-space: nowrap; transition: opacity 0.25s, visibility 0.25s; }
+.site_name { font-weight: 600; white-space: nowrap; transition: opacity 0.25s, visibility 0.25s; }
 .site_name.is_hidden { opacity: 0; visibility: hidden; }
 
 .hero { background: radial-gradient(50% 60% at 82% 55%, #7a5118, transparent), radial-gradient(60% 50% at 10% 85%, #6b3518, transparent), linear-gradient(180deg, #15100d, #261a13 60%, #1a120e); }
@@ -43,7 +43,7 @@
 .why h3 { margin: 26px 0 6px; color: var(--gold); font-size: 22px; }
 .why p { max-width: 58ch; }
 .foundation { display: grid; gap: 10px; justify-items: center; list-style: none; }
-.foundation li { display: grid; place-items: center; min-height: 84px; padding: 12px 18px; border: 1px solid rgb(255 255 255 / 0.28); border-radius: 14px; background: rgb(var(--tint) / 0.2); color: var(--text); font-size: clamp(17px, 1.6vw, 21px); font-weight: 650; text-align: center; }
+.foundation li { display: grid; place-items: center; min-height: 84px; padding: 12px 18px; border: 1px solid rgb(255 255 255 / 0.28); border-radius: 14px; background: rgb(var(--tint) / 0.2); color: var(--text); font-size: clamp(17px, 1.6vw, 21px); font-weight: 600; text-align: center; }
 .foundation li:nth-child(1) { --tint: 95 211 224; width: 55%; }
 .foundation li:nth-child(2) { --tint: 245 182 44; width: 70%; }
 .foundation li:nth-child(3) { --tint: 211 221 225; width: 85%; }
@@ -58,10 +58,10 @@
 .offshore p { margin-top: 18px; font-size: 19px; }
 .offshore .offshore_proof { padding-left: 18px; border-left: 3px solid var(--gold); color: var(--muted); }
 .offshore_fixes > div { display: grid; grid-template-columns: 2fr 3fr; gap: 4px 28px; padding-block: 22px; border-top: 1px solid var(--line); }
-.offshore_fixes dt { color: var(--gold); font-size: 20px; font-weight: 650; line-height: 1.3; }
+.offshore_fixes dt { color: var(--gold); font-size: 20px; font-weight: 600; line-height: 1.3; }
 .journey { list-style: none; counter-reset: stage; }
 .journey li { position: relative; padding: 0 0 26px 64px; counter-increment: stage; }
-.journey li::before { content: counter(stage); position: absolute; left: 0; top: -4px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--gold); color: var(--ink); font-weight: 700; }
+.journey li::before { content: counter(stage); position: absolute; left: 0; top: -4px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--gold); color: var(--ink); font-weight: 600; }
 /* The line joins one stage to the next. */
 .journey li:not(:last-child)::after { content: ""; position: absolute; left: 18px; top: 44px; bottom: 12px; width: 4px; border-radius: 2px; background: rgb(245 182 44 / 0.35); }
 .journey h3 { font-size: 22px; }
@@ -90,7 +90,7 @@
 .track .drawing { width: 100%; max-width: 78svh; justify-self: end; }
 
 .case { display: grid; gap: 12px; }
-.case dt { color: var(--accent); font-size: 15px; font-weight: 650; }
+.case dt { color: var(--accent); font-size: 15px; font-weight: 600; }
 .case dd { max-width: 56ch; line-height: 1.5; }
 .client { color: var(--accent); font-weight: 600; }
 .project_metadata { --glow: #1b7f8c; --accent: #7fdbe4; }
@@ -104,7 +104,7 @@
 .steps { list-style: none; margin-top: 22px; }
 .steps button { width: 100%; min-height: 48px; padding: 10px 0; border: 0; border-top: 2px solid var(--line); background: transparent; color: var(--muted); text-align: left; }
 .steps button:hover { color: var(--text); }
-.steps button[aria-current="step"] { border-top-color: var(--accent); color: var(--text); font-weight: 650; }
+.steps button[aria-current="step"] { border-top-color: var(--accent); color: var(--text); font-weight: 600; }
 
 .experience { padding-block: clamp(56px, 7vw, 100px); }
 .experience_intro { margin-block: 14px 32px; color: var(--muted); font-size: 19px; }
@@ -117,7 +117,7 @@
 
 .proof { padding-block: clamp(56px, 7vw, 90px); background: rgb(6 24 30 / 0.45); }
 .proof dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 32px; margin-top: 32px; }
-.proof dt { font-size: 20px; font-weight: 700; font-stretch: 108%; line-height: 1.3; }
+.proof dt { font-size: 20px; font-weight: 600; line-height: 1.3; }
 .proof dd { margin-top: 6px; color: var(--muted); }
 .proof_lead { grid-column: 1 / -1; padding-bottom: 32px; border-bottom: 1px solid var(--line); }
 .proof_lead dt { color: var(--gold); font-size: clamp(22px, 2.2vw, 28px); }
@@ -135,18 +135,19 @@
 .contact_list { max-width: 480px; margin-top: 22px; list-style: none; }
 .contact_list li { border-top: 1px solid var(--line); }
 .contact_list li:last-child { border-bottom: 1px solid var(--line); }
-.phone_number, .contact_list li > a { display: flex; align-items: center; width: 100%; padding: 0; border: 0; background: none; color: inherit; font-family: inherit; text-align: left; min-height: 68px; font-size: clamp(20px, 2vw, 26px); font-weight: 600; text-decoration: none; cursor: pointer; }
-.contact_list :is(.phone_number, li > a):hover { color: var(--gold); }
-.phone_row { display: flex; align-items: center; gap: 12px; }
-.contact_list .phone_number { flex: 1; min-height: 80px; }
-/* Round glass buttons: light along the top and bottom edge, dark hairline outside */
-.phone_icon { display: grid; flex: none; place-items: center; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%; background: rgb(255 255 255 / 0.1); box-shadow: inset 0 1.5px 1px rgb(255 255 255 / 0.4), inset 0 -1.5px 1px rgb(255 255 255 / 0.25), 0 0 0 1px rgb(0 0 0 / 0.5); color: #fff; cursor: pointer; transition: background-color 0.15s, transform 0.15s; }
-.phone_icon:hover { background: rgb(255 255 255 / 0.2); }
-.phone_icon:active { transform: scale(0.92); }
-.phone_icon svg { width: 25px; height: 25px; }
-.icon_sheet { display: none; }
+.copy_button { position: relative; flex: 1; min-height: 80px; padding: 0; border: 0; background: none; font-size: max(min(5vw, 20px), min(2vw, 26px)); font-weight: 600; text-align: left; }
+.copy_button:hover { color: var(--gold); }
+/* The small glass bubble that floats above a number or email once it is copied */
+.copy_note { position: absolute; z-index: 1; left: 0; bottom: calc(50% + 20px); padding: 5px 14px; border-radius: 16px; background: rgb(60 62 66 / 0.72); backdrop-filter: blur(16px); box-shadow: var(--glass_edge), 0 10px 24px rgb(0 0 0 / 0.45); color: #fff; font-size: 14px; line-height: 1.5; pointer-events: none; transform-origin: 20% 100%; }
+.copy_note:empty { display: none; }
+.contact_row { display: flex; align-items: center; gap: 12px; }
+/* Round glass buttons */
+.round_button { display: grid; flex: none; place-items: center; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%; background: rgb(255 255 255 / 0.1); box-shadow: var(--glass_edge); color: #fff; cursor: pointer; transition: background-color 0.15s, transform 0.15s; }
+.round_button:hover { background: rgb(255 255 255 / 0.2); }
+.round_button:active { transform: scale(0.92); }
+.round_button svg { width: 25px; height: 25px; }
 /*
-  The menu that floats over the page when a number or its round button is pressed. The browser closes it on a press outside or Escape.
+  The menu that floats over the page when a round button is pressed. The browser closes it on a press outside or Escape.
   It opens under its round button. Browsers that cannot place it there show it in the middle of the screen.
 */
 .phone_menu { width: min(290px, calc(100vw - 40px)); padding: 16px 0 10px; border: 1px solid rgb(255 255 255 / 0.16); border-radius: 28px; background: rgb(44 40 46 / 0.62); backdrop-filter: blur(26px) saturate(1.5); box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.22), 0 24px 60px rgb(0 0 0 / 0.5); color: var(--text); transform-origin: 85% 0; }
@@ -160,7 +161,7 @@
 .phone_main svg { width: 22px; height: 22px; }
 .phone_main small { display: block; color: rgb(255 255 255 / 0.6); font-size: 15px; }
 @supports (anchor-scope: all) {
-  .phone_row { anchor-scope: all; }
+  .contact_row { anchor-scope: all; }
   .message_icon { anchor-name: --message; }
   .call_icon { anchor-name: --call; }
   .message_menu { position-anchor: --message; }
@@ -171,13 +172,14 @@
 .resume_form { max-width: 480px; margin-top: 26px; }
 .resume_form label { display: block; font-size: 19px; font-weight: 600; }
 .resume_row { display: flex; gap: 10px; margin-top: 10px; }
-.resume_row input { flex: 1; min-height: 50px; padding: 0 16px; border: 1px solid rgb(255 255 255 / 0.4); border-radius: 10px; background: rgb(255 255 255 / 0.08); color: var(--text); font: inherit; }
+.resume_row input { flex: 1; min-height: 50px; padding: 0 20px; border: 1px solid rgb(255 255 255 / 0.4); border-radius: 25px; background: rgb(255 255 255 / 0.08); color: var(--text); font: inherit; }
 .resume_row input::placeholder { color: var(--muted); }
 .resume_row .button:disabled { opacity: 0.6; cursor: default; }
 .spam_trap { position: absolute; left: -9999px; }
 .contact .resume_status { min-height: 1.6em; margin-top: 8px; font-size: 16px; }
-.contact_links { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 18px; font-size: 20px; }
-.contact_links a { display: inline-flex; align-items: center; min-height: 44px; }
+.contact_links { display: flex; flex-wrap: wrap; gap: 10px; }
+.contact .contact_links { max-width: none; margin-top: 18px; font-size: 16px; }
+.contact_links .button { padding: 0 18px; }
 /* The photo here never moves. It sits inside a clear glass circle that floats above the page: glass behind, photo, rim in front. */
 .contact_with_photo { display: grid; grid-template-columns: min(480px, 50%) minmax(0, 1fr); gap: 24px; align-items: center; padding-bottom: 0; background: radial-gradient(45% 85% at 76% 80%, rgb(160 104 32 / 0.7), transparent), rgb(20 11 6 / 0.55); }
 .contact_with_photo > div { padding-bottom: clamp(40px, 5vw, 72px); }
@@ -193,7 +195,17 @@
 .contact_photo img { box-sizing: border-box; position: absolute; inset: 0; width: 100%; height: 100%; padding-top: 6%; border-radius: 50%; object-fit: cover; object-position: 74% bottom; }
 .contact_photo::after { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35), inset 3px 4px 10px rgb(255 255 255 / 0.4), inset -8px -12px 28px rgb(255 255 255 / 0.12); }
 
+/* Links by topic and copyright at the end of every page */
+.site_footer { padding-block: 12px 32px; background: rgb(5 14 18 / 0.72); color: var(--muted); font-size: 14px; line-height: 1.5; }
+.site_footer a { display: inline-block; padding-block: 5px; text-decoration: none; }
+.site_footer a:hover { color: var(--text); text-decoration: underline; }
+.footer_columns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 24px; padding-block: 24px; border-bottom: 1px solid var(--line); }
+.footer_columns h2 { margin: 0 0 6px; color: var(--text); font-size: 14px; letter-spacing: 0; }
+.footer_columns ul { list-style: none; }
+.footer_end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding-top: 14px; }
+
 @media (max-width: 860px) {
+  .footer_columns { grid-template-columns: 1fr 1fr; }
   .project, .approach, .why { grid-template-columns: minmax(0, 1fr); }
   .proof dl, .skill_columns { grid-template-columns: 1fr 1fr; }
 }
@@ -226,7 +238,7 @@
   .outcome::before { left: 0; top: 13px; width: 20px; }
   .contact_with_photo, .offshore, .offshore_fixes > div { grid-template-columns: minmax(0, 1fr); }
   .contact_photo { max-width: 280px; margin-inline: auto; }
-  .hero h1 { font-size: 7.8vw; }
+  .hero h1 { font-size: 9vw; }
 }
 @media (max-width: 480px) {
   /* The name needs this room. Experience is still reached by scrolling. */
@@ -239,7 +251,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .route_chosen, .route_runner { animation: none; }
-  .phone_icon { transition: none; }
+  .round_button { transition: none; }
   .route_runner { offset-distance: 100%; }
 }
 
@@ -275,5 +287,6 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .phone_menu:popover-open { animation: pop_open 0.28s cubic-bezier(0.2, 1.2, 0.4, 1); }
+  .copy_note { animation: pop_open 0.24s cubic-bezier(0.2, 1.2, 0.4, 1); }
 }
 @keyframes pop_open { from { opacity: 0; transform: scale(0.6); } }
