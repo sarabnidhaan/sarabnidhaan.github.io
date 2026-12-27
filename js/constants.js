@@ -1,9 +1,13 @@
 /* Settings for the animations. Change timing, density and colours here. */
 
+/* Opening picture: several silver tables are combined into one gold chart */
+export const HERO_SILVER_TABLE_COUNT = 3;
+export const HERO_ROWS_PER_TABLE = 2;
+export const HERO_BAR_COUNT = 6;
+
 /* Opening picture, flat version */
 export const HERO_CROSSING_MS = 16000;
-export const LANE_COUNT = 7;
-export const RECORDS_PER_LANE = 26;
+export const RECORDS_PER_ROW = 26;
 export const RECORD_SIZE_PX = 11;
 export const HERO_STILL_TIME_MS = 4000;
 
@@ -39,6 +43,5 @@ export const SCROLL_TURN_RADIANS = -0.55;
 export const SCROLL_START_SIZE = 0.8;
 
 /* Opening picture, 3d version */
-export const HERO_LANE_COUNT = 6;
 export const HERO_DEPTH_COUNT = 2;
-export const HERO_RECORDS_PER_LANE = 24;
+export const HERO_RECORDS_PER_ROW = 24;

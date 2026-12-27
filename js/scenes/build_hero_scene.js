@@ -1,6 +1,8 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
-import { COLOURS, HERO_CROSSING_MS, HERO_DEPTH_COUNT, HERO_LANE_COUNT, HERO_RECORDS_PER_LANE } from "../constants.js";
+import {
+  COLOURS, HERO_BAR_COUNT, HERO_CROSSING_MS, HERO_DEPTH_COUNT, HERO_RECORDS_PER_ROW, HERO_ROWS_PER_TABLE, HERO_SILVER_TABLE_COUNT,
+} from "../constants.js";
 import { create_block } from "../stage/create_block.js";
 import { create_stage } from "../stage/create_stage.js";
 import { move_on_arc } from "../stage/move_on_arc.js";
@@ -9,8 +11,22 @@ import { smooth_step } from "../utils/smooth_step.js";
 import { create_data_sources } from "./create_data_sources.js";
 import { create_hero_dashboard } from "./create_hero_dashboard.js";
 
-const LANE_GAP = 0.72;
 const PLATE_HEIGHT = 0.4;
+/* Silver tables float above each other. Each is a heading with its rows of records below it. */
+const TABLE_GAP = 1.42;
+const ROW_GAP = 0.4;
+const HEADING_Y = 0.94;
+const HEADING_HEIGHT = 0.42;
+/* The bars stand on one shared base, so gold reads as a single chart. */
+const BASE_HEIGHT = 0.25;
+const FIRST_BAR_HEIGHT = 0.45;
+const BAR_STEP = 0.68;
+const STREAM_HEIGHT = 1.7;
+/* Table edges and centres, as shares of half the picture width. Records join up between silver and gold. */
+const SILVER_CENTRE_SHARE = -0.045;
+const SILVER_WIDTH_SHARE = 0.23;
+const GOLD_CENTRE_SHARE = 0.365;
+const GOLD_WIDTH_SHARE = 0.27;
 /* Plate width and the gap between plates, as shares of half the picture width. */
 const PLATE_SHARE = 0.325;
 const PLATE_GAP_SHARE = 0.02;
@@ -23,7 +39,8 @@ const FEED_SPEED = 0.4;
 
 /*
   The opening picture in 3d, from end to end: records leave the data sources, tumble over a bronze plate,
-  line up over silver, fly into the bars of a chart on gold, and feed a dashboard. The layout follows the width of the picture, so it also fits a phone.
+  line up as several silver tables, join into one stream that builds a single gold chart, and feed a dashboard.
+  The layout follows the width of the picture, so it also fits a phone.
 */
 export function build_hero_scene(host) {
   const { root, camera, run } = create_stage({
@@ -55,24 +72,42 @@ export function build_hero_scene(host) {
     return block;
   });
 
-  /* The lowest lane feeds the first and shortest bar, so records pass over the shorter bars. */
-  const bars = [];
-  for (let lane = 0; lane < HERO_LANE_COUNT; lane += 1) {
-    const bar_height = 0.45 + lane * LANE_GAP;
+  const headings = Array.from({ length: HERO_SILVER_TABLE_COUNT }, (unused, table) => {
+    const heading = create_block(1, HEADING_HEIGHT, 0.6, COLOURS.silver, true);
+    heading.position.y = PLATE_HEIGHT + table * TABLE_GAP + HEADING_Y;
+    root.add(heading);
+    return heading;
+  });
+
+  const chart_y = PLATE_HEIGHT + BASE_HEIGHT;
+  const chart_base = create_block(1, BASE_HEIGHT, 1.7, COLOURS.gold, true);
+  chart_base.position.y = PLATE_HEIGHT + BASE_HEIGHT / 2;
+  root.add(chart_base);
+  const bar_heights = Array.from({ length: HERO_BAR_COUNT }, (unused, index) => FIRST_BAR_HEIGHT + index * BAR_STEP);
+  const bars = bar_heights.map((bar_height) => {
     const bar = create_block(1, bar_height, 1, COLOURS.gold, true);
-    bar.position.y = PLATE_HEIGHT + bar_height / 2;
+    bar.position.y = chart_y + bar_height / 2;
     root.add(bar);
-    bars.push(bar);
-  }
+    return bar;
+  });
 
   const records = [];
-  for (let lane = 0; lane < HERO_LANE_COUNT; lane += 1) {
+  const row_count = HERO_SILVER_TABLE_COUNT * HERO_ROWS_PER_TABLE;
+  for (let row = 0; row < row_count; row += 1) {
+    const table = Math.floor(row / HERO_ROWS_PER_TABLE);
+    const row_in_table = row % HERO_ROWS_PER_TABLE;
+    /* All rows close up into one stream, which passes over the shorter bars and lands on the first that is tall enough. */
+    const stream_height = STREAM_HEIGHT + (row - (row_count - 1) / 2) * 0.2;
+    const bar = bars[bar_heights.findIndex((bar_height) => bar_height > stream_height)];
     for (let depth = 0; depth < HERO_DEPTH_COUNT; depth += 1) {
-      for (let position = 0; position < HERO_RECORDS_PER_LANE; position += 1) {
+      for (let position = 0; position < HERO_RECORDS_PER_ROW; position += 1) {
         records.push({
-          lane,
+          silver_y: PLATE_HEIGHT + 0.22 + table * TABLE_GAP + row_in_table * ROW_GAP,
+          gold_y: chart_y + stream_height,
+          bar,
           depth,
-          start_share: position / HERO_RECORDS_PER_LANE,
+          /* Tables take turns, so their records join the stream one after another. */
+          start_share: (position + table / HERO_SILVER_TABLE_COUNT) / HERO_RECORDS_PER_ROW,
           scattered_x: Math.random() - 0.5,
           scattered_y: 0.3 + Math.random() * 3.6,
           scattered_z: (Math.random() - 0.5) * 4,
@@ -109,10 +144,16 @@ export function build_hero_scene(host) {
       floor.scale.x = half_width * PLATE_SHARE;
       floor.position.x = (index - 2) * half_width * ZONE_SHARE;
     });
-    const slot = (half_width * 0.3) / HERO_LANE_COUNT;
-    bars.forEach((bar, lane) => {
-      bar.position.x = half_width * 0.195 + slot * (lane + 0.5);
-      bar.scale.x = slot * 0.74;
+    for (const heading of headings) {
+      heading.position.x = half_width * SILVER_CENTRE_SHARE;
+      heading.scale.x = half_width * SILVER_WIDTH_SHARE;
+    }
+    chart_base.position.x = half_width * GOLD_CENTRE_SHARE;
+    chart_base.scale.x = half_width * GOLD_WIDTH_SHARE;
+    const slot = (half_width * GOLD_WIDTH_SHARE * 0.94) / HERO_BAR_COUNT;
+    bars.forEach((bar, index) => {
+      bar.position.x = half_width * GOLD_CENTRE_SHARE + slot * (index - (HERO_BAR_COUNT - 1) / 2);
+      bar.scale.x = slot * 0.78;
       bar.scale.z = Math.min(1.3, slot * 1.4);
     });
 
@@ -123,7 +164,7 @@ export function build_hero_scene(host) {
     });
     dashboard.position.x = 2 * half_width * ZONE_SHARE;
     dashboard.scale.set(Math.min(1.1, (zone_width * 0.92) / 4), Math.min(1.1, 0.5 + zone_width / 8), 1);
-    feed_start.set(half_width * 0.48, PLATE_HEIGHT + HERO_LANE_COUNT * LANE_GAP, 0);
+    feed_start.set(bars.at(-1).position.x, chart_y + bar_heights.at(-1), 0);
     feed_end.set(half_width * (2 * ZONE_SHARE - 0.06), 2.2, 0.4);
   }
 
@@ -139,6 +180,8 @@ export function build_hero_scene(host) {
     });
 
     const cube_size = Math.min(0.36, half_width * 0.045);
+    const silver_right = half_width * (SILVER_CENTRE_SHARE + SILVER_WIDTH_SHARE / 2);
+    const gold_left = half_width * (GOLD_CENTRE_SHARE - GOLD_WIDTH_SHARE / 2);
     feed.forEach((block, index) => {
       const share = (moving_s * FEED_SPEED + index / FEED_COUNT) % 1;
       move_on_arc(block, feed_start, feed_end, share, 0.7);
@@ -147,30 +190,30 @@ export function build_hero_scene(host) {
     });
     records.forEach((record, index) => {
       const share = ((moving_s * 1000) / HERO_CROSSING_MS + record.start_share) % 1;
-      const order = smooth_step(0.32, 0.48, share);
+      const order = smooth_step(0.3, 0.42, share);
       const disorder = 1 - order;
-      const bar_x = bars[record.lane].position.x;
       const x = (share * 1.16 - 0.63) * half_width + record.scattered_x * half_width * 0.08 * disorder;
-      const lane_y = PLATE_HEIGHT + 0.25 + record.lane * LANE_GAP;
-      const lane_z = (record.depth - (HERO_DEPTH_COUNT - 1) / 2) * cube_size * 1.7;
+      const joined = smooth_step(silver_right, gold_left, x);
+      const row_y = THREE.MathUtils.lerp(record.silver_y, record.gold_y, joined);
+      const row_z = (record.depth - (HERO_DEPTH_COUNT - 1) / 2) * cube_size * 1.7;
       const drift = Math.sin(moving_s * 1.3 + record.turn) * 0.25;
 
       cube.position.set(
         x,
-        (PLATE_HEIGHT + record.scattered_y + drift) * disorder + lane_y * order,
-        record.scattered_z * disorder + lane_z * order,
+        (PLATE_HEIGHT + record.scattered_y + drift) * disorder + row_y * order,
+        record.scattered_z * disorder + row_z * order,
       );
       const spin = (moving_s * 0.7 + record.turn) * disorder;
       cube.rotation.set(spin, spin * 0.7, 0);
       /* A record grows out of its source and shrinks into its bar when it arrives. */
-      const arrival = smooth_step(0, 0.07, share) * (1 - smooth_step(bar_x - cube_size, bar_x, x));
+      const arrival = smooth_step(0, 0.07, share) * (1 - smooth_step(record.bar.position.x - cube_size, record.bar.position.x, x));
       cube.scale.setScalar(Math.max(0.0001, cube_size * (record.scale * disorder + order) * arrival));
       cube.updateMatrix();
       cubes.setMatrixAt(index, cube.matrix);
       const plate_edge = (half_width * ZONE_SHARE) / 2;
       let record_colour = clean_colour;
       if (x < -plate_edge) record_colour = raw_colour;
-      if (x > plate_edge) record_colour = ready_colour;
+      if (joined > 0.5) record_colour = ready_colour;
       cubes.setColorAt(index, record_colour);
     });
     cubes.instanceMatrix.needsUpdate = true;

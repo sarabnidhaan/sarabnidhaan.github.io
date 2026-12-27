@@ -14,14 +14,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&display=swap">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/sections.css">
-  <link rel="stylesheet" href="css/scenes.css">
+  <!-- Raise v on every page when a css file changes, so browsers do not mix a new page with old styles -->
+  <link rel="stylesheet" href="css/base.css?v=2">
+  <link rel="stylesheet" href="css/sections.css?v=2">
+  <link rel="stylesheet" href="css/scenes.css?v=2">
+  <!-- Changed scripts are listed with a version too, so browsers do not mix old and new ones. Raise v when one changes. -->
   <script type="importmap">
     {
       "imports": {
         "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+        "./js/constants.js": "./js/constants.js?v=3",
+        "./js/hero/create_records.js": "./js/hero/create_records.js?v=3",
+        "./js/hero/draw_hero_frame.js": "./js/hero/draw_hero_frame.js?v=3",
+        "./js/scenes/build_hero_scene.js": "./js/scenes/build_hero_scene.js?v=3"
       }
     }
   </script>
@@ -60,9 +66,9 @@
         </div>
       </div>
       <div class="hero_picture">
-        <canvas id="hero_canvas" role="img" aria-label="Records leave a database, an API and files, land scattered in the bronze layer, line up in silver, build a rising bar chart in gold, and feed a dashboard."></canvas>
+        <canvas id="hero_canvas" role="img" aria-label="Records leave a database, an API and files, land scattered in the bronze layer, line up as three silver tables, join into one stream that builds a single gold chart, and feed a dashboard."></canvas>
         <div class="hero_labels" aria-hidden="true">
-          <span>Data sources</span><span>Bronze (raw)</span><span>Silver (cleaned)</span><span>Gold (ready to use)</span><span>Dashboard</span>
+          <span>Data sources</span><span>Bronze (raw)</span><span>Silver (cleaned)</span><span>Gold (business view)</span><span>Dashboard</span>
         </div>
       </div>
     </section>
