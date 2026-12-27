@@ -1,0 +1,5 @@
+# All search engines may read every page.
+User-agent: *
+Allow: /
+
+Sitemap: https://sarabnidhaan.github.io/sitemap.xml
