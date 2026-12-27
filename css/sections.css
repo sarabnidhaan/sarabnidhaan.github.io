@@ -147,11 +147,11 @@
 .round_button:active { transform: scale(0.92); }
 .round_button svg { width: 25px; height: 25px; }
 /*
-  The menu that floats over the page when a round button is pressed. The browser closes it on a press outside or Escape.
-  It opens under its round button. Browsers that cannot place it there show it in the middle of the screen.
+  The menu that floats over the page when a message, call or email button is pressed. The browser closes it on a press outside or Escape.
+  It opens under its button. Browsers that cannot place it there show it in the middle of the screen.
 */
 .phone_menu { width: min(290px, calc(100vw - 40px)); padding: 16px 0 10px; border: 1px solid rgb(255 255 255 / 0.16); border-radius: 28px; background: rgb(44 40 46 / 0.62); backdrop-filter: blur(26px) saturate(1.5); box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.22), 0 24px 60px rgb(0 0 0 / 0.5); color: var(--text); transform-origin: 85% 0; }
-.contact .phone_menu p { margin: 0 26px 4px; color: rgb(255 255 255 / 0.6); font-size: 15px; }
+.phone_menu p, .contact .phone_menu p { margin: 0 26px 4px; color: rgb(255 255 255 / 0.6); font-size: 15px; }
 .phone_menu > a { display: flex; align-items: center; min-height: 50px; padding: 0 26px; color: inherit; font-size: 18px; text-decoration: none; }
 .phone_menu > a:hover { background: rgb(255 255 255 / 0.1); }
 .phone_menu > a:active { background: rgb(255 255 255 / 0.2); }
@@ -164,8 +164,10 @@
   .contact_row { anchor-scope: all; }
   .message_icon { anchor-name: --message; }
   .call_icon { anchor-name: --call; }
+  .email_icon { anchor-name: --email; }
   .message_menu { position-anchor: --message; }
   .call_menu { position-anchor: --call; }
+  .email_menu { position-anchor: --email; }
   /* Level with the button's right edge, but never off the left of a narrow screen */
   .phone_menu { position: fixed; inset: auto; top: calc(anchor(bottom) + 8px); left: max(20px, anchor(right) - 290px); margin: 0; position-try-fallbacks: flip-block; }
 }

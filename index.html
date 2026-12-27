@@ -50,8 +50,14 @@
         <p class="lead">I lead teams that turn scattered business data into one trusted view: secure, cheaper to run, and ready to forecast. <strong>10+ data migrations</strong> and 5+ years across data engineering, AI and data science.</p>
         <p class="actions">
           <a class="button" href="#problems">See what I can solve</a>
-          <a class="button button_quiet" href="mailto:sarabnidhaan@gmail.com">Email me</a>
+          <button type="button" class="button button_quiet email_icon" popovertarget="email_menu_1">Email me</button>
         </p>
+        <div id="email_menu_1" class="phone_menu email_menu" popover>
+          <p>Email</p>
+          <a class="phone_main" href="mailto:sarabnidhaan@gmail.com"><svg aria-hidden="true"><use href="images/icons.svg#email"/></svg><span>Email app<small>sarabnidhaan@gmail.com</small></span></a>
+          <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=sarabnidhaan@gmail.com" target="_blank" rel="noopener">Gmail</a>
+          <a href="https://outlook.office.com/mail/deeplink/compose?to=sarabnidhaan@gmail.com" target="_blank" rel="noopener">Outlook</a>
+        </div>
       </div>
       <div class="hero_picture">
         <canvas id="hero_canvas" role="img" aria-label="Records leave a database, an API and files, land scattered in the bronze layer, line up in silver, build a rising bar chart in gold, and feed a dashboard."></canvas>
@@ -591,7 +597,13 @@
         </li>
         <li class="contact_row">
           <button type="button" class="copy_button" data-copy="sarabnidhaan@gmail.com" title="Copy">sarabnidhaan@gmail.com</button>
-          <a class="round_button" href="mailto:sarabnidhaan@gmail.com" aria-label="Email sarabnidhaan@gmail.com"><svg aria-hidden="true"><use href="images/icons.svg#email"/></svg></a>
+          <button type="button" class="round_button email_icon" popovertarget="email_menu_2" aria-label="Email sarabnidhaan@gmail.com"><svg aria-hidden="true"><use href="images/icons.svg#email"/></svg></button>
+          <div id="email_menu_2" class="phone_menu email_menu" popover>
+            <p>Email</p>
+            <a class="phone_main" href="mailto:sarabnidhaan@gmail.com"><svg aria-hidden="true"><use href="images/icons.svg#email"/></svg><span>Email app<small>sarabnidhaan@gmail.com</small></span></a>
+            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=sarabnidhaan@gmail.com" target="_blank" rel="noopener">Gmail</a>
+            <a href="https://outlook.office.com/mail/deeplink/compose?to=sarabnidhaan@gmail.com" target="_blank" rel="noopener">Outlook</a>
+          </div>
         </li>
       </ul>
       <form id="resume_form" class="resume_form">
@@ -652,7 +664,7 @@
         <h2>Connect</h2>
         <ul>
           <li><a href="#contact">Call or message</a></li>
-          <li><a href="mailto:sarabnidhaan@gmail.com">Email</a></li>
+          <li><a href="#contact">Email</a></li>
           <li><a href="https://www.linkedin.com/in/sarabnidhaan">LinkedIn</a></li>
           <li><a href="https://github.com/sarabnidhaan">GitHub</a></li>
           <li><a href="resume/Sarab_Nidhaan_Singh_Resume.pdf" download>Download resume</a></li>
