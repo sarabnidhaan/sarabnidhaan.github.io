@@ -1,0 +1,4 @@
+# Only the resume made for the website is published, not other pdf files.
+*.pdf
+!resume/Sarab_Nidhaan_Singh_Resume.pdf
+.claude/

@@ -1,0 +1,76 @@
+/* Colours, type and elements shared by every section. Polished bronze, silver and gold on a deep teal ground. */
+:root {
+  color-scheme: dark;
+  --ink: #0b262c;
+  --ground: #071c22;
+  --raised: #0d2f38;
+  --text: #f1f7f7;
+  --muted: #b4cace;
+  --line: rgb(255 255 255 / 0.16);
+  --bronze: #a0522a;
+  --silver: #cbd4d8;
+  --gold: #f5b62c;
+  --fail: #bd1f1a;
+  --pass: #0b6b52;
+  --header_height: 56px;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header_height); background: var(--ground); }
+body {
+  margin: 0;
+  color: var(--text);
+  font: 17px/1.6 Archivo, "Segoe UI", Arial, sans-serif;
+  overflow-x: clip;
+}
+/* One still backdrop behind the whole site. Sections and tiles are see-through, so it shows as they scroll past. */
+body::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  height: 100lvh;
+  background:
+    radial-gradient(48% 52% at 90% 22%, #6b4413, transparent),
+    radial-gradient(46% 56% at 6% 88%, #7d3b1a, transparent),
+    radial-gradient(50% 55% at 28% 12%, #12505c, transparent),
+    radial-gradient(45% 50% at 78% 92%, #0f4a57, transparent),
+    var(--ground);
+}
+h1, h2, h3 { margin: 0; line-height: 1.1; font-weight: 700; font-stretch: 112%; text-wrap: balance; }
+h1 { font-size: clamp(38px, 5.6vw, 76px); letter-spacing: -0.025em; }
+h2 { font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -0.015em; }
+h3 { font-size: 21px; line-height: 1.25; }
+/* Large letters carry built-in space on their left, so they are nudged to line up with the text below. */
+h1, h2 { margin-left: -0.04em; }
+p { margin: 0; max-width: 66ch; }
+ul, ol, dl, dd { margin: 0; padding: 0; }
+a { color: inherit; text-underline-offset: 0.2em; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* Full-width strip whose content stays within 1240px. Every section shares this left edge. */
+.band { padding-inline: max(20px, calc((100vw - 1240px) / 2), 4vw); }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 0 24px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #ffd267, #eda51c);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), 0 12px 24px -10px rgb(245 182 44 / 0.6);
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: none;
+}
+.button:hover { filter: brightness(1.08); }
+.button_quiet { border-color: rgb(255 255 255 / 0.45); background: rgb(255 255 255 / 0.06); box-shadow: none; color: var(--text); }
+
+.skip_link { position: absolute; left: -9999px; }
+.skip_link:focus { left: 12px; top: 12px; z-index: 2; padding: 12px; background: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

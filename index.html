@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  The whole site: all text and the flat project drawings live here, so the page reads without JavaScript.
+  Each drawing shows the parts whose data-on list contains the current data-step. Styles: css/. Playback: js/projects/.
+  Where the browser supports it, js/stage/ replaces the drawings with live 3D scenes from js/scenes/ that follow the same data-step.
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sarab Nidhaan Singh, Senior Data Engineer</title>
+  <meta name="description" content="Sarab Nidhaan Singh leads data projects on Azure Databricks: from scattered data to secure, lower-cost pipelines, dashboards and forecasts.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..750&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/scenes.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip_link" href="#main">Skip to content</a>
+
+  <header class="site_header band">
+    <a class="site_name is_hidden" href="#main">Sarab Nidhaan Singh</a>
+    <nav aria-label="Main">
+      <a href="#problems">Problems</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="blog/index.html">Blog</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero_text band">
+        <h1>Sarab Nidhaan Singh</h1>
+        <p class="role">Senior Data Engineer</p>
+        <p class="lead">I lead teams that turn scattered business data into one trusted view: secure, cheaper to run, and ready to forecast. <strong>10+ data migrations</strong> and 5+ years across data engineering, AI and data science.</p>
+        <p class="actions">
+          <a class="button" href="#problems">See what I can solve</a>
+          <a class="button button_quiet" href="mailto:sarabnidhaan@gmail.com">Email me</a>
+        </p>
+      </div>
+      <div class="hero_picture">
+        <canvas id="hero_canvas" role="img" aria-label="Records leave a database, an API and files, land scattered in the bronze layer, line up in silver, build a rising bar chart in gold, and feed a dashboard."></canvas>
+        <div class="hero_labels" aria-hidden="true">
+          <span>Data sources</span><span>Bronze (raw)</span><span>Silver (cleaned)</span><span>Gold (ready to use)</span><span>Dashboard</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="problems" class="problems band">
+      <h2>Does this sound like your business?</h2>
+      <p>These are the problems I solve. Pick yours to see how.</p>
+      <ul class="problem_list">
+        <li><a href="#automation">
+          <span class="problem">Our KPI reports are built by hand every month.</span>
+          <span class="outcome"><strong>Dashboards that refresh themselves</strong>No more copying numbers between files.</span>
+        </a></li>
+        <li><a href="#gas">
+          <span class="problem">Our data is scattered and nobody sees the full picture.</span>
+          <span class="outcome"><strong>One trusted view of the business</strong>Labour, supply, equipment and cost in a single place.</span>
+        </a></li>
+        <li><a href="#cost">
+          <span class="problem">Our Azure bill keeps growing and we don't know why.</span>
+          <span class="outcome"><strong>Lower running costs that every team can see</strong>Leaner pipelines and a clear cost dashboard.</span>
+        </a></li>
+        <li><a href="#security">
+          <span class="problem">Too many people can see sensitive data.</span>
+          <span class="outcome"><strong>Private data that stays private</strong>Personal details masked, and each team sees only its own rows.</span>
+        </a></li>
+        <li><a href="#retail">
+          <span class="problem">Our dashboards are slow and stuck on an old system.</span>
+          <span class="outcome"><strong>A planned move to Databricks</strong>Backed by 10+ migrations, and tested at every layer.</span>
+        </a></li>
+        <li><a href="#offshore">
+          <span class="problem">We have an offshore team, but the work isn't getting done.</span>
+          <span class="outcome"><strong>An offshore team that delivers</strong>One person who runs the work and answers for the result.</span>
+        </a></li>
+        <li><a href="#why">
+          <span class="problem">We want AI, but our data isn't ready.</span>
+          <span class="outcome"><strong>A foundation AI can be trusted with</strong>Clean, current and protected data first, then forecasts and AI.</span>
+        </a></li>
+      </ul>
+    </section>
+
+    <section id="why" class="why band">
+      <div class="why_text">
+        <h2>What is data engineering, and why does AI need it?</h2>
+        <h3>What it is</h3>
+        <p>Every company has data in many places: databases, apps, spreadsheets and emails. Data engineering brings it together, cleans it, protects it and keeps it up to date.</p>
+        <h3>Why it pays off</h3>
+        <p>People stop building reports by hand. Leaders see the same numbers at the same time, problems show up earlier, and the cost of running it all stays under control.</p>
+        <h3>Why AI depends on it</h3>
+        <p>AI learns from the data you give it. If that data is scattered, outdated or wrong, the answers will be too. Get the data right first, and AI has something it can be trusted with.</p>
+        <p class="actions"><a class="button button_quiet" href="blog/why_ai_needs_data_engineering.html">Read the full article</a></p>
+      </div>
+      <ol class="foundation" aria-label="What AI stands on, from top to bottom">
+        <li>AI and forecasts</li>
+        <li>Dashboards and KPIs</li>
+        <li>Clean, secure, trusted data</li>
+        <li>Raw data from every source</li>
+      </ol>
+    </section>
+
+    <section id="automation" class="automation">
+      <div class="section_intro band">
+        <h2>From manual reports to dashboards that refresh themselves</h2>
+        <p>Many organisations have tangled data and people building KPI reports by hand. I replace that with one automated flow, from the source to the dashboard.</p>
+      </div>
+      <article data-scene="kpi" class="project project_kpi band">
+        <div class="project_text">
+          <p class="client">The problem I solve most</p>
+          <h3>End to end, then one step further</h3>
+          <dl class="case">
+            <div><dt>The problem</dt><dd>People collect numbers from many places and build the KPI reports by hand.</dd></div>
+            <div><dt>What I build</dt><dd>One automated flow from the source to a dashboard that refreshes itself. With my data science experience, I can also forecast where your KPIs are heading.</dd></div>
+          </dl>
+          <ol class="steps">
+            <li><button type="button">Tangled data, manual KPI reports</button></li>
+            <li><button type="button">One automated flow, end to end</button></li>
+            <li><button type="button">Dashboards refresh on their own</button></li>
+            <li><button type="button">Forecast the KPIs, not just show them</button></li>
+          </ol>
+        </div>
+        <div class="drawing">
+        <svg class="scene" data-step="3" viewBox="0 0 400 330" role="img" aria-label="Scattered manual reports are gathered into one automated flow that feeds a dashboard. The dashboard refreshes itself, then adds forecast bars.">
+          <g data-on="0">
+            <rect class="white_fill" x="40" y="60" width="84" height="104" transform="rotate(-14 82 112)"/><rect class="white_fill" x="160" y="40" width="84" height="104" transform="rotate(9 202 92)"/><rect class="white_fill" x="285" y="80" width="84" height="104" transform="rotate(-7 327 132)"/><rect class="white_fill" x="95" y="190" width="84" height="104" transform="rotate(12 137 242)"/><rect class="white_fill" x="225" y="200" width="84" height="104" transform="rotate(-10 267 252)"/>
+            <text class="on_light middle" x="202" y="98">Report</text><text class="on_light middle" x="137" y="248">Report</text><text class="on_light middle" x="327" y="138">Report</text>
+          </g>
+          <g data-on="1 2 3"><rect class="white_fill" x="20" y="200" width="70" height="84"/><text class="on_light middle" x="55" y="247">Data</text></g>
+          <path class="flow" data-on="1 2 3" d="M90 242H150"/>
+          <g class="ghost" data-on="1"><rect x="150" y="50" width="230" height="234"/></g>
+          <g data-on="2 3">
+            <rect class="white_fill" x="150" y="50" width="230" height="234"/>
+            <path class="chart_solid" d="M180 260V190M212 260V165M244 260V178M276 260V135"/>
+          </g>
+          <text class="middle strong" data-on="2" x="265" y="34">Refreshed automatically</text>
+          <text class="middle strong" data-on="3" x="265" y="34">Forecast</text>
+          <path class="chart_forecast" data-on="3" d="M316 260V115M348 260V90"/>
+        </svg>
+        </div>
+      </article>
+    </section>
+
+    <section id="projects">
+      <div class="section_intro band">
+        <h2>Problems I've already solved</h2>
+        <p>I've worked on 10+ migrations. This is some of my client work, told as the problem and what I did about it. Scroll to play each one. The drawings are simplified, with made-up sample data.</p>
+      </div>
+
+      <article id="gas" data-scene="gas" class="project project_gas band">
+        <div class="project_text">
+          <p class="client">In progress: Canadian gas pipeline project</p>
+          <h3>A whole gas pipeline project in one dashboard</h3>
+          <dl class="case">
+            <div><dt>The problem</dt><dd>Labour, supply, equipment and cost data live in different places, and useful details stay hidden.</dd></div>
+            <div><dt>What I'm building</dt><dd>One enterprise data lakehouse (EDL) that brings it all together and feeds a single Power BI dashboard.</dd></div>
+          </dl>
+          <ol class="steps">
+            <li><button type="button">Project data sits in many places</button></li>
+            <li><button type="button">Bring it together in the EDL</button></li>
+            <li><button type="button">Bring hidden data to light</button></li>
+            <li><button type="button">See it all in Power BI</button></li>
+          </ol>
+        </div>
+        <div class="drawing">
+        <svg class="scene" data-step="3" viewBox="0 0 400 330" role="img" aria-label="Labour, supply, equipment and cost data flow through a pipe into the enterprise data lakehouse, hidden data comes to light, and a Power BI dashboard shows it all.">
+          <g data-on="0">
+            <rect class="white_fill" x="30" y="40" width="110" height="46" transform="rotate(-10 85 63)"/><text class="on_light middle" x="85" y="68">Labour</text>
+            <rect class="white_fill" x="220" y="30" width="110" height="46" transform="rotate(8 275 53)"/><text class="on_light middle" x="275" y="58">Supply</text>
+            <rect class="white_fill" x="250" y="150" width="110" height="46" transform="rotate(-6 305 173)"/><text class="on_light middle" x="305" y="178">Equipment</text>
+            <rect class="white_fill" x="50" y="220" width="110" height="46" transform="rotate(9 105 243)"/><text class="on_light middle" x="105" y="248">Cost</text>
+            <g class="ghost"><rect x="160" y="125" width="44" height="44"/><rect x="215" y="245" width="44" height="44"/></g><text class="middle strong" x="182" y="153">?</text><text class="middle strong" x="237" y="273">?</text>
+          </g>
+          <g data-on="1 2 3">
+            <rect class="white_fill" x="10" y="100" width="90" height="38"/><rect class="white_fill" x="10" y="144" width="90" height="38"/><rect class="white_fill" x="10" y="188" width="90" height="38"/><rect class="white_fill" x="10" y="232" width="90" height="38"/>
+            <text class="on_light middle" x="55" y="124">Labour</text><text class="on_light middle" x="55" y="168">Supply</text><text class="on_light middle" x="55" y="212">Equipment</text><text class="on_light middle" x="55" y="256">Cost</text>
+            <path class="flow" d="M100 220H145"/>
+            <rect class="gold_fill" x="145" y="144" width="86" height="42"/><rect class="silver_fill" x="145" y="186" width="86" height="42"/><rect class="bronze_fill" x="145" y="228" width="86" height="42"/>
+            <text class="middle strong" x="188" y="298">EDL</text>
+          </g>
+          <g data-on="2 3"><text class="middle" x="188" y="98">Hidden data found</text><rect class="pass_fill" x="148" y="110" width="24" height="24"/><rect class="pass_fill" x="176" y="110" width="24" height="24"/><rect class="pass_fill" x="204" y="110" width="24" height="24"/></g>
+          <g data-on="3">
+            <path class="flow" d="M231 220H265"/>
+            <rect class="white_fill" x="265" y="100" width="125" height="170"/><path class="chart_solid" d="M286 256V200M314 256V170M342 256V186M370 256V140"/>
+            <text class="middle strong" x="328" y="298">Power BI</text>
+          </g>
+        </svg>
+        </div>
+      </article>
+
+      <article id="cost" data-scene="cost" class="project project_cost band">
+        <div class="project_text">
+          <p class="client">Azure cost</p>
+          <h3>Lower cost, and everyone can see it</h3>
+          <dl class="case">
+            <div><dt>The problem</dt><dd>Separate pipelines are expensive to run, and teams can't manage a cost they don't see.</dd></div>
+            <div><dt>What I did</dt><dd>Dynamic Azure Data Factory pipelines and Databricks jobs to lower the cost, and an Azure cost dashboard for the business and its teams.</dd></div>
+          </dl>
+          <ol class="steps">
+            <li><button type="button">Start with separate pipelines</button></li>
+            <li><button type="button">One dynamic pipeline runs the jobs</button></li>
+            <li><button type="button">Running costs come down</button></li>
+            <li><button type="button">Every team sees its Azure cost</button></li>
+          </ol>
+        </div>
+        <div class="drawing">
+        <svg class="scene" data-step="3" viewBox="0 0 400 330" role="img" aria-label="Four separate pipelines merge into one dynamic pipeline that starts Databricks jobs, the running cost gets smaller, and a dashboard shows each team its Azure cost.">
+          <g data-on="0">
+            <rect class="white_fill" x="20" y="30" width="62" height="50"/><rect class="white_fill" x="92" y="30" width="62" height="50"/><rect class="white_fill" x="164" y="30" width="62" height="50"/><rect class="white_fill" x="236" y="30" width="62" height="50"/>
+            <text class="on_light middle" x="51" y="60">1</text><text class="on_light middle" x="123" y="60">2</text><text class="on_light middle" x="195" y="60">3</text><text class="on_light middle" x="267" y="60">4</text>
+          </g>
+          <g data-on="1 2">
+            <rect class="gold_fill" x="60" y="120" width="200" height="56"/><text class="on_light middle" x="160" y="153">Dynamic pipeline</text>
+            <path class="flow" d="M75 176V230M160 176V230M245 176V230"/>
+            <rect class="bronze_fill" x="40" y="230" width="70" height="46"/><rect class="bronze_fill" x="125" y="230" width="70" height="46"/><rect class="bronze_fill" x="210" y="230" width="70" height="46"/>
+            <text class="middle" x="75" y="258">Job 1</text><text class="middle" x="160" y="258">Job 2</text><text class="middle" x="245" y="258">Job 3</text>
+          </g>
+          <g data-on="3">
+            <rect class="white_fill" x="30" y="40" width="250" height="236"/><text class="on_light strong middle" x="155" y="68">Azure cost by team</text>
+            <path class="chart_solid" d="M80 240V130M155 240V170M230 240V200"/>
+            <text class="on_light middle" x="80" y="262">Team A</text><text class="on_light middle" x="155" y="262">Team B</text><text class="on_light middle" x="230" y="262">Team C</text>
+          </g>
+          <rect class="gold_fill" data-on="0 1" x="325" y="60" width="50" height="216"/>
+          <rect class="gold_fill" data-on="2 3" x="325" y="190" width="50" height="86"/>
+          <text class="middle strong" x="350" y="304">Cost</text>
+        </svg>
+        </div>
+      </article>
+
+      <article id="security" data-scene="security" class="project project_security band">
+        <div class="project_text">
+          <p class="client">Data protection</p>
+          <h3>Sensitive data stays private</h3>
+          <dl class="case">
+            <div><dt>The problem</dt><dd>Data has to be useful to many teams without exposing personal details.</dd></div>
+            <div><dt>What I did</dt><dd>Built PII masking and row-level security, so personal details stay hidden and each team sees only its own rows.</dd></div>
+          </dl>
+          <ol class="steps">
+            <li><button type="button">Personal details are readable</button></li>
+            <li><button type="button">PII masking hides them</button></li>
+            <li><button type="button">Row-level security filters by team</button></li>
+          </ol>
+        </div>
+        <div class="drawing">
+        <svg class="scene" data-step="2" viewBox="0 0 400 330" role="img" aria-label="A table of people. Names and emails become masked, then only the rows for the West team remain.">
+          <g class="table"><rect class="table_head" x="20" y="40" width="360" height="40"/><text x="36" y="65">Name</text><text x="150" y="65">Email</text><text x="300" y="65">Region</text></g>
+          <g data-on="0"><text x="36" y="115">Asha</text><text x="150" y="115">asha@mail</text><text x="36" y="215">Carla</text><text x="150" y="215">carla@mail</text><text x="36" y="165">Ben</text><text x="150" y="165">ben@mail</text><text x="36" y="265">Dev</text><text x="150" y="265">dev@mail</text></g>
+          <g data-on="1 2"><rect class="pass_fill" x="32" y="98" width="80" height="26"/><rect class="pass_fill" x="146" y="98" width="120" height="26"/><rect class="pass_fill" x="32" y="198" width="80" height="26"/><rect class="pass_fill" x="146" y="198" width="120" height="26"/></g>
+          <g data-on="1"><rect class="pass_fill" x="32" y="148" width="80" height="26"/><rect class="pass_fill" x="146" y="148" width="120" height="26"/><rect class="pass_fill" x="32" y="248" width="80" height="26"/><rect class="pass_fill" x="146" y="248" width="120" height="26"/></g>
+          <text x="300" y="115">West</text><text x="300" y="215">West</text><g data-on="0 1"><text x="300" y="165">East</text><text x="300" y="265">East</text></g>
+          <text class="middle strong" data-on="2" x="200" y="310">What the West team sees</text>
+        </svg>
+        </div>
+      </article>
+
+      <article id="retail" data-scene="retail" class="project project_retail band">
+        <div class="project_text">
+          <p class="client">Supermarket chain with 350+ stores</p>
+          <h3>A slow dashboard, rebuilt for every manager</h3>
+          <dl class="case">
+            <div><dt>The problem</dt><dd>The dashboard behind 350+ stores ran on QlikView, and it was slow.</dd></div>
+            <div><dt>What I did</dt><dd>Led the move to Databricks and tested every layer. It shows how each department is doing, with forecasts. Row-level security gives everyone their own view, from department manager to regional director.</dd></div>
+          </dl>
+          <ol class="steps">
+            <li><button type="button">Start from the slow QlikView dashboard</button></li>
+            <li><button type="button">Rebuild it on Databricks</button></li>
+            <li><button type="button">Test every layer</button></li>
+            <li><button type="button">Each role sees its own forecast</button></li>
+          </ol>
+        </div>
+        <div class="drawing">
+        <svg class="scene" data-step="3" viewBox="0 0 400 330" role="img" aria-label="Three QlikView scripts are rewritten as three PySpark notebooks on Databricks, with a validation check between each pair. The finished dashboard then shows a department manager one department and a regional director all of them, each with a forecast.">
+          <g data-on="0 1 2"><text class="middle strong" x="85" y="32">QlikView</text><text class="middle strong" x="315" y="32">Databricks</text></g>
+          <g class="ghost" data-on="0 1 2">
+            <rect x="20" y="50" width="130" height="70"/><rect x="20" y="145" width="130" height="70"/><rect x="20" y="240" width="130" height="70"/>
+            <rect x="250" y="50" width="130" height="70"/><rect x="250" y="145" width="130" height="70"/><rect x="250" y="240" width="130" height="70"/>
+          </g>
+          <g data-on="0">
+            <rect class="white_fill" x="20" y="50" width="130" height="70"/><rect class="white_fill" x="20" y="145" width="130" height="70"/><rect class="white_fill" x="20" y="240" width="130" height="70"/>
+            <text class="on_light middle" x="85" y="90">Script 1</text><text class="on_light middle" x="85" y="185">Script 2</text><text class="on_light middle" x="85" y="280">Script 3</text>
+          </g>
+          <g data-on="1 2">
+            <text class="middle" x="85" y="90">Script 1</text><text class="middle" x="85" y="185">Script 2</text><text class="middle" x="85" y="280">Script 3</text>
+          </g>
+          <path class="flow" data-on="1 2" d="M150 85H250M150 180H250M150 275H250"/>
+          <g class="crossing" data-on="1 2">
+            <rect class="gold_fill" x="250" y="50" width="130" height="70"/><path class="code" d="M264 68H330M264 82H352"/><text class="on_light" x="264" y="109">Layer 1</text>
+          </g>
+          <g class="crossing delay_1" data-on="1 2">
+            <rect class="gold_fill" x="250" y="145" width="130" height="70"/><path class="code" d="M264 163H344M264 177H318"/><text class="on_light" x="264" y="204">Layer 2</text>
+          </g>
+          <g class="crossing delay_2" data-on="1 2">
+            <rect class="gold_fill" x="250" y="240" width="130" height="70"/><path class="code" d="M264 258H310M264 272H356"/><text class="on_light" x="264" y="299">Layer 3</text>
+          </g>
+          <g data-on="2"><circle class="check_disc" cx="200" cy="85" r="21"/><path class="mark dark_mark" d="M191 86l7 7 12-15"/></g>
+          <g class="delay_1" data-on="2"><circle class="check_disc" cx="200" cy="180" r="21"/><path class="mark dark_mark" d="M191 181l7 7 12-15"/></g>
+          <g class="delay_2" data-on="2"><circle class="check_disc" cx="200" cy="275" r="21"/><path class="mark dark_mark" d="M191 276l7 7 12-15"/></g>
+          <g data-on="3">
+            <rect class="white_fill" x="10" y="70" width="170" height="190"/><rect class="white_fill" x="200" y="70" width="190" height="190"/>
+            <text class="on_light middle" x="95" y="98">Dept. manager</text><text class="on_light middle" x="295" y="98">Regional director</text>
+            <path class="role_bars" d="M55 245V175M95 245V160M222 245V160M282 245V190M342 245V145"/>
+            <path class="role_forecast" d="M135 245V138M250 245V142M310 245V172M370 245V125"/>
+            <text class="middle" x="200" y="292">Lighter bars are the forecast</text>
+          </g>
+        </svg>
+        </div>
+      </article>
+
+      <article id="bank" data-scene="bank" class="project project_bank band">
+        <div class="project_text">
+          <p class="client">Private sector bank</p>
+          <h3>Untangling Informatica workflows</h3>
+          <dl class="case">
+            <div><dt>The problem</dt><dd>Informatica workflows depended on each other, so moving them in the wrong order was a risk.</dd></div>
+            <div><dt>What I did</dt><dd>Led the migration to Databricks, tracing the dependencies and bottlenecks first.</dd></div>
+          </dl>
+          <ol class="steps">
+            <li><button type="button">List the existing workflows</button></li>
+            <li><button type="button">Trace what depends on what</button></li>
+            <li><button type="button">Find the bottleneck</button></li>
+            <li><button type="button">Move them over in order</button></li>
+          </ol>
+        </div>
+        <div class="drawing">
+        <svg class="scene" data-step="3" viewBox="0 0 400 330" role="img" aria-label="Six tangled workflows are traced, the one that most others depend on is marked as the bottleneck, and all six line up in the order they can be migrated.">
+          <text class="strong" data-on="0 1 2" x="20" y="24">Informatica</text>
+          <text class="strong" data-on="3" x="20" y="24">Databricks</text>
+          <path class="link" data-on="1 2" d="M70 80L330 220M320 70L60 230M70 80L60 230M60 230L200 80M330 220L200 80M200 80L190 296"/>
+          <path class="link" data-on="3" d="M50 110H150M50 230H150M50 110L150 230M150 110L250 170M150 230L250 170M250 170H350"/>
+          <g class="workflow" style="--from_x:70px;--from_y:80px;--to_x:50px;--to_y:110px"><circle r="25"/><text class="middle" y="5">A</text></g>
+          <g class="workflow" style="--from_x:320px;--from_y:70px;--to_x:50px;--to_y:230px"><circle r="25"/><text class="middle" y="5">B</text></g>
+          <g class="workflow delay_1" style="--from_x:60px;--from_y:230px;--to_x:150px;--to_y:230px"><circle r="25"/><text class="middle" y="5">C</text></g>
+          <g class="workflow delay_1" style="--from_x:330px;--from_y:220px;--to_x:150px;--to_y:110px"><circle r="25"/><text class="middle" y="5">D</text></g>
+          <g class="workflow bottleneck delay_2" style="--from_x:200px;--from_y:80px;--to_x:250px;--to_y:170px"><circle r="25"/><text class="middle" y="5">E</text></g>
+          <g class="workflow delay_3" style="--from_x:190px;--from_y:290px;--to_x:350px;--to_y:170px"><circle r="25"/><text class="middle" y="5">F</text></g>
+          <text class="middle strong" data-on="2" x="200" y="42">Bottleneck</text>
+          <g data-on="3">
+            <text class="middle" x="50" y="306">First</text><text class="middle" x="150" y="306">Second</text><text class="middle" x="250" y="306">Third</text><text class="middle" x="350" y="306">Last</text>
+          </g>
+        </svg>
+        </div>
+      </article>
+
+      <article id="metadata" data-scene="metadata" class="project project_metadata band">
+        <div class="project_text">
+          <p class="client">Canadian energy company</p>
+          <h3>New data sources without new code</h3>
+          <dl class="case">
+            <div><dt>The problem</dt><dd>Every new data source meant writing new code.</dd></div>
+            <div><dt>What I did</dt><dd>Built a framework where adding a source means adding one row of settings. It also keeps the full history of every change.</dd></div>
+          </dl>
+          <ol class="steps">
+            <li><button type="button">Add one row of metadata</button></li>
+            <li><button type="button">The pipeline sets itself up</button></li>
+            <li><button type="button">Records flow through each layer</button></li>
+            <li><button type="button">A change keeps its history</button></li>
+          </ol>
+        </div>
+        <div class="drawing">
+        <svg class="scene" data-step="3" viewBox="0 0 400 330" role="img" aria-label="A new metadata row creates a pipeline from Data Factory through bronze, silver and gold. A changed record closes its old version and adds a new one.">
+          <g class="table">
+            <rect class="table_head" x="20" y="16" width="360" height="28"/>
+            <text x="32" y="35">Entity</text><text x="160" y="35">Source</text><text x="280" y="35">Load</text>
+            <text x="32" y="63">customers</text><text x="160" y="63">database</text><text x="280" y="63">daily</text>
+            <path class="rule" d="M20 72H380M20 100H380M20 128H380"/>
+            <text x="32" y="91">orders</text><text x="160" y="91">api</text><text x="280" y="91">hourly</text>
+          </g>
+          <g class="metadata_row" data-on="0 1 2 3">
+            <rect class="gold_fill" x="20" y="100" width="360" height="28"/>
+            <text class="on_light" x="32" y="119">meters</text><text class="on_light" x="160" y="119">flat file</text><text class="on_light" x="280" y="119">daily</text>
+          </g>
+          <g class="ghost">
+            <rect x="20" y="158" width="96" height="44"/><rect x="140" y="158" width="68" height="44"/>
+            <rect x="232" y="158" width="62" height="44"/><rect x="318" y="158" width="62" height="44"/>
+          </g>
+          <g class="assembling" data-on="1 2 3">
+            <rect class="white_fill" x="20" y="158" width="96" height="44"/><text class="on_light middle" x="68" y="185">Data Factory</text>
+          </g>
+          <g class="assembling delay_1" data-on="1 2 3">
+            <rect class="bronze_fill" x="140" y="158" width="68" height="44"/><text class="middle" x="174" y="185">Bronze</text>
+          </g>
+          <g class="assembling delay_2" data-on="1 2 3">
+            <rect class="silver_fill" x="232" y="158" width="62" height="44"/><text class="on_light middle" x="263" y="185">Silver</text>
+          </g>
+          <g class="assembling delay_3" data-on="1 2 3">
+            <rect class="gold_fill" x="318" y="158" width="62" height="44"/><text class="on_light middle" x="349" y="185">Gold</text>
+          </g>
+          <path class="flow" data-on="2 3" d="M116 180H140M208 180H232M294 180H318"/>
+          <g class="table">
+            <rect class="table_head" x="20" y="230" width="360" height="28"/>
+            <text x="32" y="249">Customer</text><text x="160" y="249">Plan</text><text x="280" y="249">Version</text>
+            <text x="32" y="277">42</text><text x="160" y="277">Basic</text>
+            <path class="rule" d="M20 286H380M20 314H380"/>
+          </g>
+          <text data-on="0 1 2" x="280" y="277">current</text>
+          <text class="struck" data-on="3" x="280" y="277">closed</text>
+          <g class="version_row" data-on="3">
+            <rect class="gold_fill" x="20" y="286" width="360" height="28"/>
+            <text class="on_light" x="32" y="305">42</text><text class="on_light" x="160" y="305">Plus</text><text class="on_light" x="280" y="305">current</text>
+          </g>
+        </svg>
+        </div>
+      </article>
+    </section>
+
+    <section id="offshore" class="offshore band">
+      <div>
+        <h2>Getting results from offshore teams</h2>
+        <p>Offshore work often slows down because of unclear tasks, late questions and nobody owning the result. I've worked with offshore teams and know how to get the work done with them.</p>
+        <p class="offshore_proof">I've coordinated offshore teams on all my projects, including the dashboard for a supermarket chain with 350+ stores.</p>
+      </div>
+      <dl class="offshore_fixes">
+        <div><dt>Unclear tasks</dt><dd>I turn your goal into clear pieces of work, so the team knows what finished looks like.</dd></div>
+        <div><dt>Late questions</dt><dd>Blockers come to me early, so a time difference doesn't cost you another day.</dd></div>
+        <div><dt>Work that has to be redone</dt><dd>I review the work and check the data before it reaches you.</dd></div>
+        <div><dt>Nobody owns the result</dt><dd>You talk to me. I run the team and tell you where things really stand.</dd></div>
+      </dl>
+    </section>
+
+    <section id="approach" class="approach band">
+      <div class="approach_intro">
+        <h2>What working with me looks like</h2>
+        <p>From the first conversation to a result you can use. If the direct route is blocked, I find another one and keep to the agreed timeline.</p>
+        <svg class="route" viewBox="0 0 420 230" role="img" aria-label="The direct route to the goal hits a blocker. Other routes are explored, and one reaches the goal on time.">
+          <path class="route_blocked" d="M36 115H190"/>
+          <path class="route_option" d="M36 115C100 115 110 200 200 200S300 215 318 190"/>
+          <path class="route_option" d="M36 115C80 115 90 60 150 60S190 88 200 62"/>
+          <path class="route_chosen" pathLength="100" d="M36 115C90 115 110 28 212 28S330 115 384 115"/>
+          <rect class="route_wall" x="196" y="78" width="26" height="78" rx="5"/>
+          <circle class="route_end" cx="36" cy="115" r="11"/><circle class="route_goal" cx="384" cy="115" r="15"/>
+          <circle class="route_runner" r="9"/>
+          <text x="209" y="178">Blocker</text><text x="384" y="152">Goal</text><text x="36" y="148">Start</text>
+        </svg>
+      </div>
+      <ol class="journey">
+        <li><h3>You tell me the pain point</h3><p>I learn how your business runs before I talk about tools.</p></li>
+        <li><h3>I tell you the truth</h3><p>What you need, and what you don't. I'm not selling a product.</p></li>
+        <li><h3>You choose from real options</h3><p>Including the simpler and cheaper ones, with the trade-offs explained.</p></li>
+        <li><h3>I lead the work and build it</h3><p>I guide the team, onshore and offshore, stay hands-on, and stay calm when something gets in the way.</p></li>
+        <li><h3>You get something that keeps working</h3><p>It refreshes itself, costs less to run, and can show you what may come next.</p></li>
+      </ol>
+    </section>
+
+    <section id="experience" class="experience band">
+      <h2>Who you'd be working with</h2>
+      <p class="experience_intro">5+ years across data engineering, AI and data science. I've worked on 10+ migrations, led supermarket and bank moves to Databricks, and brought together about 50 TB of data from databases, APIs and files.</p>
+      <article class="job">
+        <p class="dates">Dec 2024 – Present</p>
+        <div>
+          <h3>Leading data projects for energy and retail clients</h3>
+          <p class="employer">Consultant Data Engineer, Celebal Technologies, Canada</p>
+          <ul>
+            <li>Lead projects, assign and review the team's work, and help hands-on with development.</li>
+            <li>Building the data platform behind a Canadian gas pipeline project, from labour, supply, equipment and cost data to a Power BI dashboard.</li>
+            <li>Built an Azure cost consumption dashboard for the business and its teams, and lowered pipeline costs with dynamic Data Factory pipelines and Databricks jobs.</li>
+            <li>Built PII masking and row-level security to protect sensitive data.</li>
+            <li>Developed a framework that adds new data sources without new code.</li>
+            <li>Led a supermarket chain's move from a slow QlikView dashboard to Databricks, for 350+ stores. It shows each department's results and forecast to everyone from department manager to regional director, with row-level security.</li>
+            <li>Led root cause analysis of production failures, and automated ServiceNow tickets from data quality results.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job">
+        <p class="dates">Sep 2024 – Nov 2024</p>
+        <div>
+          <h3>Teaching databases, SQL and PySpark</h3>
+          <p class="employer">Teaching Assistant, Thompson Rivers University, Kamloops, BC</p>
+          <ul>
+            <li>Supported first-year Master of Computer Science students and graded assignments.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job">
+        <p class="dates">Jul 2023 – Aug 2024</p>
+        <div>
+          <h3>Training AI models to write better code</h3>
+          <p class="employer">AI Engineer (Coding Expert), Outlier, remote, Canada</p>
+          <ul>
+            <li>Evaluated and ranked AI-generated code for correctness, efficiency and best practices.</li>
+            <li>Wrote complex Python and SQL problems with reference solutions, used to train large language models.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job">
+        <p class="dates">Apr 2022 – Jun 2023</p>
+        <div>
+          <h3>Leading a bank's migration to Databricks</h3>
+          <p class="employer">Big data engineering, Celebal Technologies, Gurugram, India</p>
+          <ul>
+            <li>Led a private sector bank's move from Informatica to Databricks, assessing workflows for dependencies and bottlenecks.</li>
+            <li>Built pipelines across databases, APIs and flat files for about 50 TB of data.</li>
+            <li>Optimised SQL and PySpark workloads in Databricks.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section class="proof band">
+      <h2>Where experience meets skill</h2>
+      <dl>
+        <div class="proof_lead"><dt>Azure Data Factory and Databricks jobs</dt><dd>Reduced pipeline costs by making the pipelines dynamic and running the processing as Databricks jobs, then made Azure cost visible to every team.</dd></div>
+        <div><dt>PySpark</dt><dd>Wrote most of the notebooks behind a dashboard for a supermarket chain with 350+ stores.</dd></div>
+        <div><dt>Delta Lake and SQL</dt><dd>Built a reusable silver-to-gold framework using SCD Type 2 hash merges.</dd></div>
+        <div><dt>Data validation</dt><dd>Turned data quality results into ServiceNow tickets that open and close automatically.</dd></div>
+        <div><dt>Data security</dt><dd>Built PII masking and row-level security.</dd></div>
+        <div><dt>Root cause analysis</dt><dd>Traced Spark Catalyst, watermark, network routing and API failures in production.</dd></div>
+        <div><dt>Technical leadership</dt><dd>Lead projects, assign and review the team's work, and coordinate offshore teams.</dd></div>
+      </dl>
+    </section>
+
+    <section id="skills" class="skills band">
+      <h2>Skills and education</h2>
+      <div class="skill_columns">
+        <div><h3>Platforms</h3><p>Azure Databricks, Delta Lake, Unity Catalog, Azure Data Factory, ADLS Gen2, Azure SQL, Synapse, Power BI</p></div>
+        <div><h3>Languages</h3><p>Python (PySpark), SQL, JavaScript, R</p></div>
+        <div><h3>Data science</h3><p>KPI forecasting and machine learning, including published research</p></div>
+        <div><h3>Engineering</h3><p>PII masking, row-level security, cost optimisation, code review, debugging, data validation, root cause analysis, technical documentation</p></div>
+        <div><h3>Tools</h3><p>Git, Linux, Databricks Asset Bundles, ARM templates, ServiceNow, Jira, Claude</p></div>
+        <div>
+          <h3>Certifications</h3>
+          <ul>
+            <li>Databricks Certified Data Engineer Associate</li>
+            <li>Microsoft Certified: Fabric Analytics Engineer Associate (DP-600)</li>
+            <li>NVIDIA Fundamentals of Deep Learning</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Education</h3>
+          <ul>
+            <li>Post-Baccalaureate Diploma in Data Science, Thompson Rivers University, 2023 – 2025</li>
+            <li>Bachelor of Technology in Computer Science, DIT University, India, 2018 – 2022</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Published research</h3>
+          <p><a href="https://doi.org/10.1109/VLSIDCS53788.2022.9811433">Smart ECG Monitoring and Analysis System Using Machine Learning</a>, with M. Bhushan. IEEE VLSI DCS, 2022.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="contact contact_with_photo band">
+    <div>
+      <h2>Let's talk</h2>
+      <p>Tell me what's slowing your business down. I'll tell you honestly what I think it needs.</p>
+      <ul class="contact_list">
+        <li>
+          <details name="phone">
+            <summary>+1 236 338 3054</summary>
+            <div class="contact_options">
+              <a href="tel:+12363383054" aria-label="Call +1 236 338 3054">Call</a>
+              <a href="https://wa.me/12363383054" target="_blank" rel="noopener" aria-label="WhatsApp message to +1 236 338 3054">WhatsApp</a>
+              <a href="sms:+12363383054" aria-label="Text message to +1 236 338 3054">Text message</a>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details name="phone">
+            <summary>+91 94991 10008</summary>
+            <div class="contact_options">
+              <a href="tel:+919499110008" aria-label="Call +91 94991 10008">Call</a>
+              <a href="https://wa.me/919499110008" target="_blank" rel="noopener" aria-label="WhatsApp message to +91 94991 10008">WhatsApp</a>
+              <a href="sms:+919499110008" aria-label="Text message to +91 94991 10008">Text message</a>
+            </div>
+          </details>
+        </li>
+        <li><a href="mailto:sarabnidhaan@gmail.com">sarabnidhaan@gmail.com</a></li>
+      </ul>
+      <form id="resume_form" class="resume_form">
+        <label for="resume_email">Get my resume by email</label>
+        <div class="resume_row">
+          <input id="resume_email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@company.com" required>
+          <button class="button" type="submit">Send it</button>
+        </div>
+        <!-- Hidden from people. Automated spam fills it in and is ignored. -->
+        <input class="spam_trap" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="resume_status" role="status"></p>
+      </form>
+      <p class="contact_links">
+        <a href="resume/Sarab_Nidhaan_Singh_Resume.pdf" download>Download resume</a>
+        <a href="https://www.linkedin.com/in/sarabnidhaan">LinkedIn</a>
+        <a href="https://github.com/sarabnidhaan">GitHub</a>
+      </p>
+    </div>
+    <img class="contact_photo" src="images/sarab_nidhaan_singh.webp" width="1100" height="944" loading="lazy" alt="Sarab Nidhaan Singh">
+  </footer>
+</body>
+</html>

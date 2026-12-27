@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<!--
+  Source of the resume. After changing it, print it to resume/Sarab_Nidhaan_Singh_Resume.pdf
+  (Letter paper, no headers or footers). It is one plain column so that recruiting software can read it.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Sarab Nidhaan Singh, Senior Data Engineer, Resume</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..700&amp;display=block">
+  <style>
+    @page { size: Letter; margin: 0.6in 0.7in; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { max-width: 7.1in; margin-inline: auto; color: #1d2426; font: 10pt/1.42 Archivo, "Segoe UI", Arial, sans-serif; }
+    h1 { font-size: 25pt; line-height: 1.1; font-stretch: 112%; letter-spacing: -0.02em; }
+    .role { margin-top: 3pt; color: #8f5608; font-size: 13pt; font-weight: 600; }
+    .details { margin-top: 5pt; color: #465256; }
+    a { color: inherit; text-decoration: none; }
+    h2 { margin: 13pt 0 5pt; padding-bottom: 2pt; border-bottom: 1.5pt solid #c98a1b; font-size: 12.5pt; font-stretch: 108%; break-after: avoid; }
+    h3 { font-size: 10.5pt; }
+    .job { margin-top: 8pt; }
+    .job_head { display: flex; align-items: baseline; justify-content: space-between; gap: 16pt; break-after: avoid; }
+    .job_head span { white-space: nowrap; color: #465256; }
+    .employer { color: #465256; break-after: avoid; }
+    ul { margin-top: 2pt; padding-left: 13pt; }
+    li { margin-top: 2pt; break-inside: avoid; }
+    li::marker { color: #c98a1b; }
+    .skills p, .education .job_head { margin-top: 2.5pt; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Sarab Nidhaan Singh</h1>
+    <p class="role">Senior Data Engineer</p>
+    <p class="details">Burnaby, BC, Canada · <a href="tel:+12363383054">+1 236 338 3054</a> · <a href="tel:+919499110008">+91 94991 10008</a> · <a href="mailto:sarabnidhaan@gmail.com">sarabnidhaan@gmail.com</a><br>
+    <a href="https://www.linkedin.com/in/sarabnidhaan">linkedin.com/in/sarabnidhaan</a> · <a href="https://github.com/sarabnidhaan">github.com/sarabnidhaan</a></p>
+  </header>
+
+  <h2>Summary</h2>
+  <p>Data engineer who leads teams that turn scattered business data into one trusted view: secure, cheaper to run and ready to forecast. 5+ years across data engineering, AI and data science. Worked on 10+ data migrations, including leading a supermarket chain and a bank to Databricks. Coordinates offshore teams and starts every project with how the business runs and where it hurts.</p>
+
+  <h2>Selected impact</h2>
+  <ul>
+    <li><b>10+ data migrations:</b> worked on moves from older systems to modern data platforms, two of them described below.</li>
+    <li><b>Supermarket chain, 350+ stores:</b> led the move of a slow QlikView dashboard to Databricks. It shows each department's results and forecast to everyone from department manager to regional director, with row-level security.</li>
+    <li><b>Canadian gas pipeline project (in progress):</b> bringing labour, supply, equipment and cost data together in an enterprise data lakehouse that feeds a Power BI dashboard.</li>
+    <li><b>Azure cost:</b> lowered pipeline costs with dynamic Azure Data Factory pipelines and Databricks jobs, and built a cost consumption dashboard for the business and its teams.</li>
+    <li><b>Data protection:</b> built PII masking and row-level security, so each team sees only what it should.</li>
+    <li><b>Private sector bank:</b> led the migration from Informatica to Databricks.</li>
+  </ul>
+
+  <h2>Experience</h2>
+  <section class="job">
+    <div class="job_head"><h3>Consultant Data Engineer</h3><span>Dec 2024 – Present</span></div>
+    <p class="employer">Celebal Technologies, Canada (contract to May 2025, full-time since Jun 2025)</p>
+    <ul>
+      <li>Lead projects, assign and review the team's work, coordinate offshore teams, and help hands-on with development.</li>
+      <li>Build and maintain production pipelines in PySpark, SQL, Databricks and Azure Data Factory for a Canadian energy company's enterprise data lakehouse.</li>
+      <li>Technical lead for the supermarket chain's QlikView to Databricks migration: wrote most of the PySpark notebooks and designed validation at every layer.</li>
+      <li>Developed a metadata-driven framework that adds new data sources without new code, and a reusable silver-to-gold framework using SCD Type 2 hash merges.</li>
+      <li>Led root cause analysis of Spark Catalyst, watermark, network routing and API failures in production.</li>
+      <li>Automated ServiceNow ticket creation and closure from data quality results, and resolve incidents within priority SLAs.</li>
+      <li>Promote releases across development, test and production using Git, ARM templates and Databricks Asset Bundles.</li>
+    </ul>
+  </section>
+  <section class="job">
+    <div class="job_head"><h3>Teaching Assistant</h3><span>Sep 2024 – Nov 2024</span></div>
+    <p class="employer">Thompson Rivers University, Kamloops, BC</p>
+    <ul><li>Supported first-year Master of Computer Science students in databases, SQL and PySpark, and graded assignments.</li></ul>
+  </section>
+  <section class="job">
+    <div class="job_head"><h3>AI Engineer (Coding Expert, AI Training)</h3><span>Jul 2023 – Aug 2024</span></div>
+    <p class="employer">Outlier, remote, Canada</p>
+    <ul>
+      <li>Evaluated and ranked AI-generated code for correctness, efficiency and best practices, with detailed written reasons.</li>
+      <li>Wrote complex Python and SQL problems with reference solutions, used to train large language models.</li>
+    </ul>
+  </section>
+  <section class="job">
+    <div class="job_head"><h3>Big Data Engineering</h3><span>Apr 2022 – Jun 2023</span></div>
+    <p class="employer">Celebal Technologies, Gurugram, India</p>
+    <ul>
+      <li>Led a private sector bank's migration from Informatica to Databricks, assessing workflows for dependencies and bottlenecks.</li>
+      <li>Built ETL pipelines across databases, APIs and flat files for about 50 TB of data, with error and record-count logging.</li>
+      <li>Optimised SQL and PySpark workloads in Databricks.</li>
+    </ul>
+  </section>
+
+  <h2>Skills</h2>
+  <div class="skills">
+    <p><b>Platforms:</b> Azure Databricks, Delta Lake, Unity Catalog, Azure Data Factory, ADLS Gen2, Azure SQL, Synapse, Power BI</p>
+    <p><b>Languages:</b> Python (PySpark), SQL, JavaScript, R</p>
+    <p><b>Data science:</b> KPI forecasting, machine learning</p>
+    <p><b>Engineering:</b> PII masking, row-level security, cost optimisation, data validation, code review, debugging, root cause analysis, technical documentation</p>
+    <p><b>Tools:</b> Git, Linux, Databricks Asset Bundles, ARM templates, ServiceNow, Jira, Claude</p>
+  </div>
+
+  <h2>Education and certifications</h2>
+  <div class="education">
+    <div class="job_head"><p><b>Post-Baccalaureate Diploma in Data Science</b>, Thompson Rivers University</p><span>2023 – 2025</span></div>
+    <div class="job_head"><p><b>Bachelor of Technology in Computer Science</b>, DIT University, India</p><span>2018 – 2022</span></div>
+    <ul>
+      <li>Databricks Certified Data Engineer Associate</li>
+      <li>Microsoft Certified: Fabric Analytics Engineer Associate (DP-600)</li>
+      <li>NVIDIA Fundamentals of Deep Learning</li>
+    </ul>
+  </div>
+
+  <h2>Publication</h2>
+  <p>Singh, S. N. and Bhushan, M. (2022). <i>Smart ECG Monitoring and Analysis System Using Machine Learning</i>. IEEE VLSI DCS. <a href="https://doi.org/10.1109/VLSIDCS53788.2022.9811433">doi.org/10.1109/VLSIDCS53788.2022.9811433</a></p>
+</body>
+</html>

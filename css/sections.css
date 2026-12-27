@@ -1,0 +1,234 @@
+/* Layout of each page section, in page order. The project drawings are styled in scenes.css. */
+
+/* Stays on screen while the page scrolls, above the opening. */
+.site_header { position: fixed; inset: 0 0 auto; z-index: 4; display: flex; justify-content: space-between; align-items: center; gap: 24px; height: var(--header_height); border-bottom: 1px solid rgb(255 255 255 / 0.12); background: rgb(12 14 14 / 0.6); backdrop-filter: blur(16px); }
+.site_header nav { display: flex; gap: 24px; }
+.site_header a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.site_header nav a:hover { text-decoration: underline; }
+.site_name { font-weight: 700; white-space: nowrap; transition: opacity 0.25s, visibility 0.25s; }
+.site_name.is_hidden { opacity: 0; visibility: hidden; }
+
+.hero { background: radial-gradient(50% 60% at 82% 55%, #7a5118, transparent), radial-gradient(60% 50% at 10% 85%, #6b3518, transparent), linear-gradient(180deg, #15100d, #261a13 60%, #1a120e); }
+/* The moving records reach up to this row, so the buttons stay on top of them, but below the menu. */
+.hero_text { position: relative; z-index: 2; padding-block: clamp(84px, 8vw, 104px) 0; }
+.hero h1 { font-size: min(6.4vw, 88px); white-space: nowrap; }
+.lead { max-width: 62ch; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.5; }
+
+.role { margin-block: 10px 16px; color: var(--gold); font-size: clamp(20px, 2vw, 27px); font-weight: 600; line-height: 1.3; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.hero_picture { position: relative; height: clamp(300px, 46vh, 560px); margin-top: 8px; color: #fff; }
+.hero_picture canvas { display: block; width: 100%; height: 100%; }
+.hero_labels { position: absolute; inset: auto 5% 0; font-size: 15px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding-bottom: 14px; font-weight: 600; line-height: 1.25; text-align: center; }
+
+/* Each row pairs a visitor's problem with what they get, and links to the proof. */
+.problems { padding-block: clamp(64px, 8vw, 112px); background: linear-gradient(180deg, #1a120e, rgb(7 28 34 / 0.45) 30%); }
+.problems > p { margin-top: 14px; color: var(--muted); font-size: 19px; }
+.problem_list { margin-top: 40px; list-style: none; }
+.problem_list li { border-top: 1px solid var(--line); }
+.problem_list a { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 8px clamp(48px, 7vw, 104px); align-items: center; padding-block: 24px; text-decoration: none; }
+.problem { font-size: clamp(20px, 2vw, 26px); font-weight: 500; line-height: 1.3; text-wrap: balance; }
+.outcome { position: relative; color: var(--muted); }
+.outcome strong { display: block; color: var(--gold); font-size: clamp(19px, 1.7vw, 22px); line-height: 1.3; }
+.outcome::before { content: ""; position: absolute; top: 50%; left: calc(-1 * clamp(34px, 5vw, 72px)); width: clamp(18px, 2.6vw, 38px); height: 3px; border-radius: 2px; background: var(--gold); transform-origin: left; transition: transform 0.25s; }
+.problem_list a:hover .outcome::before { transform: scaleX(1.35); }
+.problem_list a:hover strong { text-decoration: underline; text-underline-offset: 0.2em; }
+
+.section_intro { padding-block: clamp(56px, 7vw, 100px) 0; }
+.section_intro p { margin-top: 14px; color: var(--muted); }
+.section_intro h2 { max-width: 24ch; }
+
+/* Each layer rests on the one below it, so the widest sits at the bottom. */
+.why { display: grid; grid-template-columns: 7fr 6fr; gap: 40px clamp(32px, 6vw, 88px); align-items: center; padding-block: clamp(56px, 7vw, 100px); }
+.why h2 { max-width: 18ch; }
+.why h3 { margin: 26px 0 6px; color: var(--gold); font-size: 22px; }
+.why p { max-width: 58ch; }
+.foundation { display: grid; gap: 10px; justify-items: center; list-style: none; }
+.foundation li { display: grid; place-items: center; min-height: 84px; padding: 12px 18px; border: 1px solid rgb(255 255 255 / 0.28); border-radius: 14px; background: rgb(var(--tint) / 0.2); color: var(--text); font-size: clamp(17px, 1.6vw, 21px); font-weight: 650; text-align: center; }
+.foundation li:nth-child(1) { --tint: 95 211 224; width: 55%; }
+.foundation li:nth-child(2) { --tint: 245 182 44; width: 70%; }
+.foundation li:nth-child(3) { --tint: 211 221 225; width: 85%; }
+.foundation li:nth-child(4) { --tint: 217 125 75; width: 100%; }
+
+.automation { background: rgb(11 42 69 / 0.35); }
+.project_kpi { --glow: #2b6cb0; --accent: #8cc8ff; }
+
+.approach { display: grid; grid-template-columns: 5fr 7fr; gap: 40px clamp(32px, 5vw, 72px); padding-block: clamp(56px, 7vw, 90px); }
+.approach_intro p { margin-top: 14px; font-size: 19px; }
+.offshore { display: grid; grid-template-columns: 5fr 7fr; gap: 40px clamp(40px, 7vw, 104px); align-items: center; padding-block: clamp(64px, 8vw, 112px); background: rgb(24 12 6 / 0.45); }
+.offshore p { margin-top: 18px; font-size: 19px; }
+.offshore .offshore_proof { padding-left: 18px; border-left: 3px solid var(--gold); color: var(--muted); }
+.offshore_fixes > div { display: grid; grid-template-columns: 2fr 3fr; gap: 4px 28px; padding-block: 22px; border-top: 1px solid var(--line); }
+.offshore_fixes dt { color: var(--gold); font-size: 20px; font-weight: 650; line-height: 1.3; }
+.journey { list-style: none; counter-reset: stage; }
+.journey li { position: relative; padding: 0 0 26px 64px; counter-increment: stage; }
+.journey li::before { content: counter(stage); position: absolute; left: 0; top: -4px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--gold); color: var(--ink); font-weight: 700; }
+/* The line joins one stage to the next. */
+.journey li:not(:last-child)::after { content: ""; position: absolute; left: 18px; top: 44px; bottom: 12px; width: 4px; border-radius: 2px; background: rgb(245 182 44 / 0.35); }
+.journey h3 { font-size: 22px; }
+.journey p { margin-top: 4px; color: var(--muted); }
+
+/* The runner follows the chosen route around the blocker. */
+.route { display: block; width: 100%; margin-top: 28px; overflow: visible; }
+.route path { fill: none; stroke-width: 4; stroke-linecap: round; }
+.route text { fill: var(--text); font-size: 15px; font-weight: 600; text-anchor: middle; }
+.route_blocked { stroke: #ff7a6e; }
+.route_option { stroke: rgb(255 255 255 / 0.28); stroke-dasharray: 2 10; }
+.route_chosen { stroke: var(--gold); stroke-dasharray: 100; animation: route_draw 6s ease-in-out both; }
+.route_wall { fill: #d8453b; }
+.route_end { fill: #d3dde1; }
+.route_goal { fill: var(--gold); }
+.route_runner { fill: #fff; offset-path: path("M36 115C90 115 110 28 212 28S330 115 384 115"); animation: route_run 6s ease-in-out both; }
+@keyframes route_draw { 0%, 12% { stroke-dashoffset: 100; } 62%, 100% { stroke-dashoffset: 0; } }
+@keyframes route_run { 0%, 12% { offset-distance: 0%; } 62%, 100% { offset-distance: 100%; } }
+
+.project { display: grid; grid-template-columns: 5fr 7fr; gap: 32px clamp(32px, 5vw, 72px); align-items: center; padding-block: clamp(32px, 4vw, 56px); }
+/* The pinned project leaves room for the menu above it. */
+.project h3 { margin-block: 6px 14px; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.12; }
+/* While pinned, a project fills the screen. Each step adds the same distance of scrolling. */
+.track { height: calc(100svh + var(--step_count) * 38svh); }
+.track .project { position: sticky; top: 0; min-height: 100svh; padding-top: calc(var(--header_height) + 20px); align-content: center; }
+.track .drawing { width: 100%; max-width: 78svh; justify-self: end; }
+
+.case { display: grid; gap: 12px; }
+.case dt { color: var(--accent); font-size: 15px; font-weight: 650; }
+.case dd { max-width: 56ch; line-height: 1.5; }
+.client { color: var(--accent); font-weight: 600; }
+.project_metadata { --glow: #1b7f8c; --accent: #7fdbe4; }
+.project_cost { --glow: #2f7a5c; --accent: #8fe0b8; }
+.project_gas { --glow: #2c6f8f; --accent: #8fd6f2; }
+.project_security { --glow: #5a4a9c; --accent: #c3b6ff; }
+.project_retail { --glow: #a45a35; --accent: #ffb48c; }
+.project_bank { --glow: #8a6a22; --accent: #ffd676; }
+
+/* Step text shares the left edge of the heading. The bar on top marks the step being shown. */
+.steps { list-style: none; margin-top: 22px; }
+.steps button { width: 100%; min-height: 48px; padding: 10px 0; border: 0; border-top: 2px solid var(--line); background: transparent; color: var(--muted); text-align: left; }
+.steps button:hover { color: var(--text); }
+.steps button[aria-current="step"] { border-top-color: var(--accent); color: var(--text); font-weight: 650; }
+
+.experience { padding-block: clamp(56px, 7vw, 100px); }
+.experience_intro { margin-block: 14px 32px; color: var(--muted); font-size: 19px; }
+.job { display: grid; grid-template-columns: 1fr 3fr; gap: 8px 32px; padding-block: 26px; border-top: 1px solid var(--line); }
+.dates { color: var(--gold); font-weight: 600; line-height: 26px; }
+.employer { margin-block: 2px 12px; color: var(--muted); }
+.job ul, .skills ul { list-style-position: outside; padding-left: 1.1em; }
+.job li { max-width: 72ch; margin-bottom: 6px; }
+.job li::marker { color: var(--gold); }
+
+.proof { padding-block: clamp(56px, 7vw, 90px); background: rgb(6 24 30 / 0.45); }
+.proof dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 32px; margin-top: 32px; }
+.proof dt { font-size: 20px; font-weight: 700; font-stretch: 108%; line-height: 1.3; }
+.proof dd { margin-top: 6px; color: var(--muted); }
+.proof_lead { grid-column: 1 / -1; padding-bottom: 32px; border-bottom: 1px solid var(--line); }
+.proof_lead dt { color: var(--gold); font-size: clamp(22px, 2.2vw, 28px); }
+.proof_lead dd { max-width: 60ch; color: var(--text); font-size: 20px; }
+
+.skills { padding-block: clamp(56px, 7vw, 90px); }
+.skill_columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 32px; margin-top: 32px; }
+.skill_columns h3 { margin-bottom: 8px; }
+.skill_columns p, .skill_columns li { color: var(--muted); }
+.skill_columns li { margin-bottom: 6px; }
+.skill_columns > div:last-child { grid-column: span 2; }
+
+.contact { padding-block: clamp(56px, 7vw, 100px); background: radial-gradient(70% 120% at 20% 100%, #7a451f, transparent), rgb(7 28 34 / 0.5); }
+.contact p { max-width: 56ch; margin-top: 14px; font-size: 19px; }
+.contact_list { max-width: 480px; margin-top: 22px; list-style: none; }
+.contact_list li { border-top: 1px solid var(--line); }
+.contact_list li:last-child { border-bottom: 1px solid var(--line); }
+.contact_list summary, .contact_list li > a { display: flex; align-items: center; min-height: 68px; font-size: clamp(20px, 2vw, 26px); font-weight: 600; text-decoration: none; cursor: pointer; }
+.contact_list summary::-webkit-details-marker { display: none; }
+.contact_list :is(summary, li > a):hover { color: var(--gold); }
+.contact_options { display: flex; flex-wrap: wrap; gap: 0 clamp(20px, 3vw, 36px); padding-bottom: 14px; }
+.contact_options a { display: inline-flex; align-items: center; min-height: 44px; color: var(--gold); font-size: 19px; font-weight: 600; text-underline-offset: 0.25em; }
+.resume_form { max-width: 480px; margin-top: 26px; }
+.resume_form label { display: block; font-size: 19px; font-weight: 600; }
+.resume_row { display: flex; gap: 10px; margin-top: 10px; }
+.resume_row input { flex: 1; min-height: 50px; padding: 0 16px; border: 1px solid rgb(255 255 255 / 0.4); border-radius: 10px; background: rgb(255 255 255 / 0.08); color: var(--text); font: inherit; }
+.resume_row input::placeholder { color: var(--muted); }
+.resume_row .button:disabled { opacity: 0.6; cursor: default; }
+.spam_trap { position: absolute; left: -9999px; }
+.contact .resume_status { min-height: 1.6em; margin-top: 8px; font-size: 16px; }
+.contact_links { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 18px; font-size: 20px; }
+.contact_links a { display: inline-flex; align-items: center; min-height: 44px; }
+/* The photo here never moves. It stands on the bottom edge of the page. */
+.contact_with_photo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px clamp(32px, 6vw, 88px); align-items: center; padding-bottom: 0; background: radial-gradient(45% 85% at 76% 80%, rgb(160 104 32 / 0.7), transparent), rgb(20 11 6 / 0.55); }
+.contact_with_photo > div { padding-bottom: clamp(40px, 5vw, 72px); }
+.contact_photo { display: block; align-self: end; width: 100%; max-width: 540px; height: auto; margin-inline: auto; }
+
+@media (max-width: 860px) {
+  .project, .approach, .why { grid-template-columns: minmax(0, 1fr); }
+  .proof dl, .skill_columns { grid-template-columns: 1fr 1fr; }
+}
+/* On narrow screens the drawing goes first and only the current step shows, so a pinned project fits. */
+@media (max-width: 860px) {
+  .track .project { gap: 20px; padding-block: calc(var(--header_height) + 12px) 16px; }
+  .track .drawing { order: -1; max-width: min(100%, 42svh); justify-self: center; }
+  .track .steps { margin-top: 12px; }
+  .track .steps button:not([aria-current]) { display: none; }
+}
+/* Small phones: a smaller drawing leaves room for the problem, the answer and the current step. */
+@media (max-width: 860px) and (max-height: 760px) {
+  .track .project { gap: 12px; padding-block: calc(var(--header_height) + 8px) 8px; }
+  .track .drawing { max-width: 29svh; }
+  .case { gap: 8px; }
+  .case dd { font-size: 16px; line-height: 1.4; }
+}
+/* Too short to pin without cutting content off. */
+@media (max-height: 559px) {
+  .track { height: auto; }
+  .track .project { position: static; min-height: 0; }
+}
+@media (max-width: 700px) {
+  .site_header { gap: 8px; font-size: clamp(13px, 4vw, 15px); white-space: nowrap; }
+  .site_header nav { gap: clamp(8px, 3.6vw, 16px); }
+  /* The problems come straight after the opening, so narrow screens drop that link to keep the menu on one row. */
+  .site_header a[href="#problems"] { display: none; }
+  .problem_list a { grid-template-columns: minmax(0, 1fr); padding-left: 0; }
+  .outcome { padding-left: 34px; }
+  .outcome::before { left: 0; top: 13px; width: 20px; }
+  .contact_with_photo, .offshore, .offshore_fixes > div { grid-template-columns: minmax(0, 1fr); }
+  .hero h1 { font-size: 7.8vw; }
+}
+@media (max-width: 480px) {
+  /* The name needs this room. Experience is still reached by scrolling. */
+  .site_header a[href="#experience"] { display: none; }
+}
+@media (max-width: 560px) {
+  .hero_labels { inset-inline: 2%; font-size: 13px; }
+  .job, .proof dl, .skill_columns { grid-template-columns: minmax(0, 1fr); }
+  .skill_columns > div:last-child { grid-column: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .route_chosen, .route_runner { animation: none; }
+  .route_runner { offset-distance: 100%; }
+}
+
+/*
+  Text and cards arrive with the scroll and are complete before they reach the middle of the screen.
+  Browsers without scroll timelines simply show them in place.
+*/
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .problems h2, .problem_list li, .section_intro, .why h2, .why_text p, .offshore h2, .offshore p, .offshore_fixes > div, .approach h2, .journey li, .job, .proof h2, .proof dl > div, .skills h2, .skill_columns > div {
+      animation: arrive_on_scroll linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+    .contact h2, .contact p {
+      animation: arrive_on_scroll linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    /* The stack builds from the bottom up as it scrolls in. */
+    .foundation { view-timeline-name: --foundation; }
+    .foundation li { animation: drop_in linear both; animation-timeline: --foundation; }
+    .foundation li:nth-child(4) { animation-range: entry 10% entry 50%; }
+    .foundation li:nth-child(3) { animation-range: entry 35% entry 75%; }
+    .foundation li:nth-child(2) { animation-range: entry 60% entry 100%; }
+    .foundation li:nth-child(1) { animation-range: entry 80% cover 55%; }
+    .route { view-timeline-name: --route; }
+    .route_chosen, .route_runner { animation-duration: auto; animation-timing-function: linear; animation-timeline: --route; animation-range: entry 50% cover 60%; }
+  }
+}
+@keyframes arrive_on_scroll { from { opacity: 0.1; transform: translateY(70px) scale(0.96); } }
+@keyframes drop_in { from { opacity: 0; transform: translateY(-90px); } }

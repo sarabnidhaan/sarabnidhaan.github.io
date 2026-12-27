@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to lower Azure data costs without slowing the business | Sarab Nidhaan Singh</title>
+  <meta name="description" content="Practical ways to cut the cost of Azure Data Factory and Databricks, and make spending visible to every team.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..750&display=swap">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/sections.css">
+  <link rel="stylesheet" href="../css/blog.css">
+</head>
+<body>
+  <a class="skip_link" href="#main">Skip to content</a>
+
+  <header class="site_header band">
+    <a class="site_name" href="../index.html">Sarab Nidhaan Singh</a>
+    <nav aria-label="Main">
+      <a href="index.html">Blog</a>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main" class="blog_page band">
+    <article class="article">
+      <h1>How to lower Azure data costs without slowing the business</h1>
+      <p>Cloud data costs rarely jump overnight. They grow a little with every new pipeline, until someone asks why the bill doubled. Most of the fixes are simple.</p>
+      <h2>Make the cost visible</h2>
+      <p>You can't lower what nobody can see. Tag resources by team and project, then build a dashboard that shows each team what it uses and how that changes over time. When people see their own cost, they start asking good questions about it.</p>
+      <h2>Replace copied pipelines with one dynamic pipeline</h2>
+      <p>It is common to find one pipeline per table, each a copy of the last. Every copy has to be maintained, fixed and monitored.</p>
+      <p>Instead, keep the list of tables in a configuration table and let one pipeline read it. Adding a source becomes adding a row. In Azure Data Factory you also pay for each activity run, so fewer, better-planned activities help the bill as well.</p>
+      <h2>Run the heavy work on job compute</h2>
+      <p>In Databricks, all-purpose compute is meant for people exploring data. Scheduled work usually costs less on job compute, which starts for the job and stops when it ends. Moving scheduled notebooks across is often one of the quickest savings.</p>
+      <h2>Process only what changed</h2>
+      <p>Reloading a full table every night is easy to build and expensive to keep. Load only new and changed records where the source allows it. The job is faster, cheaper and easier to rerun.</p>
+      <h2>Ask how fresh the data must be</h2>
+      <p>An hourly refresh costs more than a daily one. If the report is opened once each morning, hourly is money spent on nothing. This is a business question, not a technical one, so ask the people who use it.</p>
+      <h2>Be honest about trade-offs</h2>
+      <p>The cheapest option is not always the right one. Some data really does need to be live, and some jobs deserve more power. The goal is to pay for what the business uses, and to know why.</p>
+      <p class="article_nav"><a class="button" href="why_ai_needs_data_engineering.html">Next: Why AI needs data engineering first</a><a class="button button_quiet" href="index.html">All articles</a></p>
+    </article>
+  </main>
+
+  <footer class="contact band">
+    <h2>Facing something similar?</h2>
+    <p>Tell me what's slowing you down, and I'll tell you honestly what I think it needs.</p>
+    <p class="contact_links">
+      <a href="mailto:sarabnidhaan@gmail.com">sarabnidhaan@gmail.com</a>
+      <a href="https://www.linkedin.com/in/sarabnidhaan">LinkedIn</a>
+    </p>
+  </footer>
+</body>
+</html>
