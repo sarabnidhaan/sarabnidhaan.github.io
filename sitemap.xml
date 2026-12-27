@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Every page search engines should list. Add a line for each new article. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://sarabnidhaan.github.io/</loc></url>
-  <url><loc>https://sarabnidhaan.github.io/blog/</loc></url>
-  <url><loc>https://sarabnidhaan.github.io/blog/why_ai_needs_data_engineering.html</loc></url>
-  <url><loc>https://sarabnidhaan.github.io/blog/from_manual_reports_to_forecasts.html</loc></url>
-  <url><loc>https://sarabnidhaan.github.io/blog/lower_azure_data_costs.html</loc></url>
+  <url><loc>https://sarabnidhaan.com/</loc></url>
+  <url><loc>https://sarabnidhaan.com/blog/</loc></url>
+  <url><loc>https://sarabnidhaan.com/blog/why_ai_needs_data_engineering.html</loc></url>
+  <url><loc>https://sarabnidhaan.com/blog/from_manual_reports_to_forecasts.html</loc></url>
+  <url><loc>https://sarabnidhaan.com/blog/lower_azure_data_costs.html</loc></url>
 </urlset>

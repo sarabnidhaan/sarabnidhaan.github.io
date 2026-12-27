@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sarabnidhaan.github.io/sitemap.xml
+Sitemap: https://sarabnidhaan.com/sitemap.xml
