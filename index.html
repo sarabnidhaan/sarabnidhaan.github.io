@@ -555,29 +555,44 @@
   </main>
 
   <footer id="contact" class="contact contact_with_photo band">
+    <!-- Icons for the phone numbers, each drawn once and used by both -->
+    <svg class="icon_sheet">
+      <symbol id="icon_call" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z"/></symbol>
+      <symbol id="icon_message" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3.2c-5.3 0-9.6 3.6-9.6 8.1 0 2.6 1.4 4.9 3.6 6.3 0 1.3-.6 2.4-1.6 3.2 1.9.1 3.7-.6 5-1.8.8.2 1.7.3 2.6.3 5.3 0 9.6-3.6 9.6-8S17.3 3.2 12 3.2Z"/></symbol>
+    </svg>
     <div>
       <h2>Let's talk</h2>
       <p>Tell me what's slowing your business down. I'll tell you honestly what I think it needs.</p>
       <ul class="contact_list">
-        <li>
-          <details name="phone">
-            <summary>+1 236 338 3054</summary>
-            <div class="contact_options">
-              <a href="tel:+12363383054" aria-label="Call +1 236 338 3054">Call</a>
-              <a href="https://wa.me/12363383054" target="_blank" rel="noopener" aria-label="WhatsApp message to +1 236 338 3054">WhatsApp</a>
-              <a href="sms:+12363383054" aria-label="Text message to +1 236 338 3054">Text message</a>
-            </div>
-          </details>
+        <li class="phone_row">
+          <button type="button" class="phone_number" popovertarget="call_menu_1">+1 236 338 3054</button>
+          <button type="button" class="phone_icon message_icon" popovertarget="message_menu_1" aria-label="Message +1 236 338 3054"><svg aria-hidden="true"><use href="#icon_message"/></svg></button>
+          <button type="button" class="phone_icon call_icon" popovertarget="call_menu_1" aria-label="Call +1 236 338 3054"><svg aria-hidden="true"><use href="#icon_call"/></svg></button>
+          <div id="message_menu_1" class="phone_menu message_menu" popover>
+            <p>Messages</p>
+            <a class="phone_main" href="sms:+12363383054"><svg aria-hidden="true"><use href="#icon_message"/></svg><span>Message<small>+1 236 338 3054</small></span></a>
+            <a href="https://wa.me/12363383054" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+          <div id="call_menu_1" class="phone_menu call_menu" popover>
+            <p>Phone</p>
+            <a class="phone_main" href="tel:+12363383054"><svg aria-hidden="true"><use href="#icon_call"/></svg><span>Call<small>+1 236 338 3054</small></span></a>
+            <a href="https://wa.me/12363383054" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
         </li>
-        <li>
-          <details name="phone">
-            <summary>+91 94991 10008</summary>
-            <div class="contact_options">
-              <a href="tel:+919499110008" aria-label="Call +91 94991 10008">Call</a>
-              <a href="https://wa.me/919499110008" target="_blank" rel="noopener" aria-label="WhatsApp message to +91 94991 10008">WhatsApp</a>
-              <a href="sms:+919499110008" aria-label="Text message to +91 94991 10008">Text message</a>
-            </div>
-          </details>
+        <li class="phone_row">
+          <button type="button" class="phone_number" popovertarget="call_menu_2">+91 94991 10008</button>
+          <button type="button" class="phone_icon message_icon" popovertarget="message_menu_2" aria-label="Message +91 94991 10008"><svg aria-hidden="true"><use href="#icon_message"/></svg></button>
+          <button type="button" class="phone_icon call_icon" popovertarget="call_menu_2" aria-label="Call +91 94991 10008"><svg aria-hidden="true"><use href="#icon_call"/></svg></button>
+          <div id="message_menu_2" class="phone_menu message_menu" popover>
+            <p>Messages</p>
+            <a class="phone_main" href="sms:+919499110008"><svg aria-hidden="true"><use href="#icon_message"/></svg><span>Message<small>+91 94991 10008</small></span></a>
+            <a href="https://wa.me/919499110008" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+          <div id="call_menu_2" class="phone_menu call_menu" popover>
+            <p>Phone</p>
+            <a class="phone_main" href="tel:+919499110008"><svg aria-hidden="true"><use href="#icon_call"/></svg><span>Call<small>+91 94991 10008</small></span></a>
+            <a href="https://wa.me/919499110008" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
         </li>
         <li><a href="mailto:sarabnidhaan@gmail.com">sarabnidhaan@gmail.com</a></li>
       </ul>
@@ -597,7 +612,9 @@
         <a href="https://github.com/sarabnidhaan">GitHub</a>
       </p>
     </div>
-    <img class="contact_photo" src="images/sarab_nidhaan_singh.webp" width="1100" height="944" loading="lazy" alt="Sarab Nidhaan Singh">
+    <figure class="contact_photo">
+      <img src="images/sarab_nidhaan_singh.webp" width="1100" height="944" loading="lazy" alt="Sarab Nidhaan Singh">
+    </figure>
   </footer>
 </body>
 </html>

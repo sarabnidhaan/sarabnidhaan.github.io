@@ -135,11 +135,39 @@
 .contact_list { max-width: 480px; margin-top: 22px; list-style: none; }
 .contact_list li { border-top: 1px solid var(--line); }
 .contact_list li:last-child { border-bottom: 1px solid var(--line); }
-.contact_list summary, .contact_list li > a { display: flex; align-items: center; min-height: 68px; font-size: clamp(20px, 2vw, 26px); font-weight: 600; text-decoration: none; cursor: pointer; }
-.contact_list summary::-webkit-details-marker { display: none; }
-.contact_list :is(summary, li > a):hover { color: var(--gold); }
-.contact_options { display: flex; flex-wrap: wrap; gap: 0 clamp(20px, 3vw, 36px); padding-bottom: 14px; }
-.contact_options a { display: inline-flex; align-items: center; min-height: 44px; color: var(--gold); font-size: 19px; font-weight: 600; text-underline-offset: 0.25em; }
+.phone_number, .contact_list li > a { display: flex; align-items: center; width: 100%; padding: 0; border: 0; background: none; color: inherit; font-family: inherit; text-align: left; min-height: 68px; font-size: clamp(20px, 2vw, 26px); font-weight: 600; text-decoration: none; cursor: pointer; }
+.contact_list :is(.phone_number, li > a):hover { color: var(--gold); }
+.phone_row { display: flex; align-items: center; gap: 12px; }
+.contact_list .phone_number { flex: 1; min-height: 80px; }
+/* Round glass buttons: light along the top and bottom edge, dark hairline outside */
+.phone_icon { display: grid; flex: none; place-items: center; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%; background: rgb(255 255 255 / 0.1); box-shadow: inset 0 1.5px 1px rgb(255 255 255 / 0.4), inset 0 -1.5px 1px rgb(255 255 255 / 0.25), 0 0 0 1px rgb(0 0 0 / 0.5); color: #fff; cursor: pointer; transition: background-color 0.15s, transform 0.15s; }
+.phone_icon:hover { background: rgb(255 255 255 / 0.2); }
+.phone_icon:active { transform: scale(0.92); }
+.phone_icon svg { width: 25px; height: 25px; }
+.icon_sheet { display: none; }
+/*
+  The menu that floats over the page when a number or its round button is pressed. The browser closes it on a press outside or Escape.
+  It opens under its round button. Browsers that cannot place it there show it in the middle of the screen.
+*/
+.phone_menu { width: min(290px, calc(100vw - 40px)); padding: 16px 0 10px; border: 1px solid rgb(255 255 255 / 0.16); border-radius: 28px; background: rgb(44 40 46 / 0.62); backdrop-filter: blur(26px) saturate(1.5); box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.22), 0 24px 60px rgb(0 0 0 / 0.5); color: var(--text); transform-origin: 85% 0; }
+.contact .phone_menu p { margin: 0 26px 4px; color: rgb(255 255 255 / 0.6); font-size: 15px; }
+.phone_menu > a { display: flex; align-items: center; min-height: 50px; padding: 0 26px; color: inherit; font-size: 18px; text-decoration: none; }
+.phone_menu > a:hover { background: rgb(255 255 255 / 0.1); }
+.phone_menu > a:active { background: rgb(255 255 255 / 0.2); }
+.phone_menu > :focus-visible { outline-offset: -4px; border-radius: 14px; }
+.phone_menu > .phone_main { position: relative; gap: 18px; min-height: 66px; margin-bottom: 13px; }
+.phone_menu > .phone_main::after { content: ""; position: absolute; inset: auto 26px -7px; height: 1px; background: rgb(255 255 255 / 0.16); }
+.phone_main svg { width: 22px; height: 22px; }
+.phone_main small { display: block; color: rgb(255 255 255 / 0.6); font-size: 15px; }
+@supports (anchor-scope: all) {
+  .phone_row { anchor-scope: all; }
+  .message_icon { anchor-name: --message; }
+  .call_icon { anchor-name: --call; }
+  .message_menu { position-anchor: --message; }
+  .call_menu { position-anchor: --call; }
+  /* Level with the button's right edge, but never off the left of a narrow screen */
+  .phone_menu { position: fixed; inset: auto; top: calc(anchor(bottom) + 8px); left: max(20px, anchor(right) - 290px); margin: 0; position-try-fallbacks: flip-block; }
+}
 .resume_form { max-width: 480px; margin-top: 26px; }
 .resume_form label { display: block; font-size: 19px; font-weight: 600; }
 .resume_row { display: flex; gap: 10px; margin-top: 10px; }
@@ -150,10 +178,20 @@
 .contact .resume_status { min-height: 1.6em; margin-top: 8px; font-size: 16px; }
 .contact_links { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 18px; font-size: 20px; }
 .contact_links a { display: inline-flex; align-items: center; min-height: 44px; }
-/* The photo here never moves. It stands on the bottom edge of the page. */
-.contact_with_photo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px clamp(32px, 6vw, 88px); align-items: center; padding-bottom: 0; background: radial-gradient(45% 85% at 76% 80%, rgb(160 104 32 / 0.7), transparent), rgb(20 11 6 / 0.55); }
+/* The photo here never moves. It sits inside a clear glass circle that floats above the page: glass behind, photo, rim in front. */
+.contact_with_photo { display: grid; grid-template-columns: min(480px, 50%) minmax(0, 1fr); gap: 24px; align-items: center; padding-bottom: 0; background: radial-gradient(45% 85% at 76% 80%, rgb(160 104 32 / 0.7), transparent), rgb(20 11 6 / 0.55); }
 .contact_with_photo > div { padding-bottom: clamp(40px, 5vw, 72px); }
-.contact_photo { display: block; align-self: end; width: 100%; max-width: 540px; height: auto; margin-inline: auto; }
+.contact_photo { position: relative; align-self: center; width: 100%; max-width: 480px; aspect-ratio: 1; margin: 0 0 clamp(64px, 6vw, 84px) auto; }
+.contact_photo::before, .contact_photo::after { content: ""; position: absolute; inset: 0; border-radius: 50%; }
+/* The page shows through, blurred. The low, narrow shadow is what makes the circle look lifted. */
+.contact_photo::before {
+  background: linear-gradient(145deg, rgb(255 255 255 / 0.26), rgb(255 255 255 / 0.05) 55%, rgb(255 255 255 / 0.12));
+  backdrop-filter: blur(16px) saturate(1.3);
+  box-shadow: 0 22px 40px rgb(0 0 0 / 0.28), 0 70px 46px -34px rgb(0 0 0 / 0.75);
+}
+/* The space at the top keeps the turban clear of the rim. */
+.contact_photo img { box-sizing: border-box; position: absolute; inset: 0; width: 100%; height: 100%; padding-top: 6%; border-radius: 50%; object-fit: cover; object-position: 74% bottom; }
+.contact_photo::after { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35), inset 3px 4px 10px rgb(255 255 255 / 0.4), inset -8px -12px 28px rgb(255 255 255 / 0.12); }
 
 @media (max-width: 860px) {
   .project, .approach, .why { grid-template-columns: minmax(0, 1fr); }
@@ -187,6 +225,7 @@
   .outcome { padding-left: 34px; }
   .outcome::before { left: 0; top: 13px; width: 20px; }
   .contact_with_photo, .offshore, .offshore_fixes > div { grid-template-columns: minmax(0, 1fr); }
+  .contact_photo { max-width: 280px; margin-inline: auto; }
   .hero h1 { font-size: 7.8vw; }
 }
 @media (max-width: 480px) {
@@ -200,6 +239,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .route_chosen, .route_runner { animation: none; }
+  .phone_icon { transition: none; }
   .route_runner { offset-distance: 100%; }
 }
 
@@ -232,3 +272,8 @@
 }
 @keyframes arrive_on_scroll { from { opacity: 0.1; transform: translateY(70px) scale(0.96); } }
 @keyframes drop_in { from { opacity: 0; transform: translateY(-90px); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .phone_menu:popover-open { animation: pop_open 0.28s cubic-bezier(0.2, 1.2, 0.4, 1); }
+}
+@keyframes pop_open { from { opacity: 0; transform: scale(0.6); } }
