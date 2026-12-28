@@ -1,9 +1,0 @@
-/* The sign-in card. Colours and the glass button come from the main site's base.css. */
-.sign_in { display: grid; align-content: center; gap: 20px; width: min(400px, 100% - 40px); min-height: 100dvh; margin: 0 auto; padding: 24px 0; }
-.sign_in h1 { font-size: 40px; }
-.sign_in form:not([hidden]) { display: grid; }
-.sign_in label { margin-bottom: 6px; color: var(--muted); font-size: 15px; }
-.sign_in input { min-height: 50px; margin-bottom: 12px; padding: 0 20px; border: 1px solid rgb(255 255 255 / 0.4); border-radius: 25px; background: rgb(255 255 255 / 0.08); color: var(--text); font: inherit; }
-.sign_in .button { margin-top: 12px; }
-.sign_in .button:disabled { opacity: 0.6; cursor: default; }
-.sign_in [role="status"] { min-height: 4.5em; font-size: 16px; }
