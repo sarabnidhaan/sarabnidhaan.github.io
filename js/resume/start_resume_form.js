@@ -14,7 +14,7 @@ export function start_resume_form(form) {
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!RESUME_MAILER_URL) {
-      status.textContent = "Emailing isn't switched on yet. Please use the download link below.";
+      status.textContent = "Emailing isn't switched on yet. Please email me instead.";
       return;
     }
     const email = form.elements.email.value.trim();
@@ -26,7 +26,7 @@ export function start_resume_form(form) {
       form.reset();
     } catch (error) {
       console.error("start_resume_form: could not send the resume", error);
-      status.textContent = "Sorry, that didn't send. Please use the download link below.";
+      status.textContent = "Sorry, that didn't send. Please email me instead.";
     } finally {
       button.disabled = false;
     }

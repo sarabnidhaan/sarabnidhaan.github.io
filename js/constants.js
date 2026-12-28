@@ -11,7 +11,7 @@ export const RECORDS_PER_ROW = 26;
 export const RECORD_SIZE_PX = 11;
 export const HERO_STILL_TIME_MS = 4000;
 
-/* Resume by email: the web app address from resume/send_resume.gs. While it is empty, the form points to the download. */
+/* Resume by email: the web app address from resume/send_resume.gs. While it is empty, the form asks people to email instead. */
 export const RESUME_MAILER_URL =
   "https://script.google.com/macros/s/AKfycbxOEVzBzfPlZnzRLFMuztRIfNf5VjQApX0B_USoyB26R9w4r3K_ej5fUqIpFDZJSFEP/exec";
 export const RESUME_MAILER_TIMEOUT_MS = 30000;
