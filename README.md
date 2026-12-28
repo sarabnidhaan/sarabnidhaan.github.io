@@ -4,7 +4,7 @@
 
 Burnaby, BC, Canada | [LinkedIn](https://www.linkedin.com/in/sarabnidhaan)
 
-I lead teams that turn scattered business data into one trusted view: secure, cheaper to run, and ready to forecast. 10+ data migrations and 5+ years across data engineering, AI and data science.
+I lead teams that turn scattered business data into one trusted view: secure, cost-optimized, and ready to forecast. 10+ data migrations and 5+ years across data engineering, AI and data science.
 
 **Website:** [sarabnidhaan.com](https://sarabnidhaan.com)
 

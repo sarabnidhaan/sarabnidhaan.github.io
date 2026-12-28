@@ -1,4 +1,5 @@
-# Only the resume made for the website is published, not other pdf files.
+# The resume stays private: it is only emailed to people who ask for it on the website.
 *.pdf
-!resume/Sarab_Nidhaan_Singh_Resume.pdf
+resume/resume.html
+resume/resume_pdf.gs
 .claude/

@@ -1,17 +1,23 @@
 /*
   Emails the resume, as an attachment, to the address typed on the website.
+  The resume is stored privately inside the script project, in resume_pdf.gs, so it is not on the website
+  and the script needs no access to Google Drive. Never add resume_pdf.gs to this public repository.
   It runs in Google Apps Script under the site owner's Google account, so the email comes from their Gmail.
-  It is kept in one file because it is pasted into script.google.com.
+  Everything else is kept in this one file because it is pasted into script.google.com.
 
-  Setup, once the site is online:
-  1. Check that RESUME_URL below opens the resume in a browser.
-  2. At script.google.com choose New project, paste this file and save.
+  Setup:
+  1. At script.google.com choose New project, paste this file and save. In Project Settings, show
+     appsscript.json, and add to it: "oauthScopes": ["https://www.googleapis.com/auth/script.send_mail"]
+  2. Add a script file named resume_pdf with one line, the resume as base64 text:
+     const RESUME_PDF_BASE64 = "...";
   3. Choose Deploy, New deployment, Web app. Execute as: Me. Who has access: Anyone. Allow the permissions.
   4. Copy the web app address into RESUME_MAILER_URL in js/constants.js.
 
+  To change the resume, replace the text in resume_pdf.gs, then choose Deploy, Manage deployments, Edit,
+  New version. The web app address stays the same.
   If emails stop, open Executions in the same project: every failure is logged there.
 */
-const RESUME_URL = "https://sarabnidhaan.github.io/resume/Sarab_Nidhaan_Singh_Resume.pdf";
+const RESUME_FILE_NAME = "Sarab_Nidhaan_Singh_Resume.pdf";
 const SENDER_NAME = "Sarab Nidhaan Singh";
 const SUBJECT = "Resume: Sarab Nidhaan Singh, Senior Data Engineer";
 const MESSAGE = [
@@ -62,7 +68,7 @@ function send_within_limits(email) {
       return create_reply(false, "the daily limit was reached");
     }
 
-    const resume = UrlFetchApp.fetch(RESUME_URL).getBlob().setName("Sarab_Nidhaan_Singh_Resume.pdf");
+    const resume = Utilities.newBlob(Utilities.base64Decode(RESUME_PDF_BASE64), "application/pdf", RESUME_FILE_NAME);
     MailApp.sendEmail({ to: email, subject: SUBJECT, body: MESSAGE, name: SENDER_NAME, attachments: [resume] });
     cache.put(email, "sent", REPEAT_WAIT_SECONDS);
     properties.setProperties({ sent_date: today, sent_count: String(sent_today + 1) });
