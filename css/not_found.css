@@ -1,0 +1,24 @@
+/* The page for addresses that do not exist. Colours, type and buttons come from base.css, the header and footer from sections.css. */
+body { display: grid; grid-template-rows: 1fr auto; min-height: 100dvh; }
+.not_found { display: grid; align-content: center; justify-items: center; gap: 18px; padding-block: calc(var(--header_height) + 24px) 40px; text-align: center; }
+.not_found h1 { margin-left: 0; font-size: clamp(34px, 5vw, 60px); }
+.not_found p { color: var(--muted); font-size: 19px; }
+.not_found_links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 10px; }
+
+.broken_pipeline { width: min(480px, 100%); height: auto; }
+.broken_pipeline .pipe { fill: none; stroke: rgb(255 255 255 / 0.35); stroke-width: 10; stroke-linecap: round; }
+.broken_pipeline .data { fill: var(--silver); animation: fall_out 2.4s ease-in infinite; }
+.broken_pipeline .data:nth-of-type(2) { animation-delay: 0.8s; }
+.broken_pipeline .data:nth-of-type(3) { animation-delay: 1.6s; }
+@keyframes fall_out {
+  from { transform: translate(0, 0); opacity: 1; }
+  80% { opacity: 1; }
+  to { transform: translate(26px, 90px); opacity: 0; }
+}
+
+/* Without movement, the dots rest where they would have landed. */
+@media (prefers-reduced-motion: reduce) {
+  .broken_pipeline .data { animation: none; transform: translate(8px, 82px); }
+  .broken_pipeline .data:nth-of-type(2) { transform: translate(26px, 86px); }
+  .broken_pipeline .data:nth-of-type(3) { transform: translate(44px, 81px); }
+}
