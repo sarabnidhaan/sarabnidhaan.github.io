@@ -3,3 +3,5 @@
 resume/resume.html
 resume/resume_pdf.gs
 .claude/
+# The atom page key lives outside this folder. This stops a copy of it from being published by mistake.
+private_settings.gs

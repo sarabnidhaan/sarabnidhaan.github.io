@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Sign-in page. The private page is in content.bin, encrypted. js/main.js opens it once the emailed code is checked. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Atom</title>
+  <!-- Keeps this page out of search engines -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&display=swap">
+  <link rel="stylesheet" href="../css/base.css?v=2">
+  <link rel="stylesheet" href="css/sign_in.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <main class="sign_in">
+    <h1>Sign in</h1>
+    <form id="username_form">
+      <label for="username">Username</label>
+      <input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+      <button class="button" type="submit">Email me a code</button>
+    </form>
+    <form id="code_form" hidden>
+      <label for="code">6-digit code</label>
+      <input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" title="The 6 digits from the email" required>
+      <button class="button" type="submit">Sign in</button>
+      <button class="button button_quiet" type="button" id="restart_button">Send a new code</button>
+    </form>
+    <p id="sign_in_status" role="status"></p>
+  </main>
+</body>
+</html>
